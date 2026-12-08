@@ -1,0 +1,14 @@
+buriyani_start
+  bath menu = {"chicken": 1250, "mutton": 1800, "egg": 900}
+  bath order = ["chicken", "chicken", "egg"]
+  bath total = 0
+
+  hama (item : order) {
+    total = total + menu[item]
+  }
+
+  ekathu(order, "wattalappan")
+  kanna("Order eka:", order)
+  kanna("Bill eka: Rs.", total)
+  kanna("Dessert eke milak menu eke naha:", menu["wattalappan"])
+buriyani_finish

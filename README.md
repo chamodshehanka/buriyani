@@ -1,0 +1,56 @@
+# Buriyani Language 🍗
+
+A high-level, dynamically typed, garbage-collected parody language with Sinhala-flavoured keywords. The interpreter is written in Go and also compiles to WebAssembly for the web playground.
+
+```
+buriyani_start
+  bath plates = [3, 5, 2]
+  bath total = 0
+  hama (p : plates) { total = total + p }
+  kanna("Total plates:", total)
+buriyani_finish
+```
+
+Playground: https://chamodshehanka.github.io/buriyani/
+
+## Install the CLI
+
+    go install github.com/chamodshehanka/buriyani/cmd/buriyani@latest
+    buriyani run examples/hello.bry
+
+## Develop
+
+    make test    # run the tests
+    make build   # CLI at bin/buriyani
+    make serve   # build the WebAssembly playground and open http://localhost:8080
+
+Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
+
+## Layout
+
+- `lang/`        lexer, parser (Pratt), tree-walking evaluator, built-ins, tests
+- `cmd/buriyani` CLI
+- `wasm/`        browser entry, exposes `window.buriyaniRun(src)`
+- `examples/`    sample `.bry` programs
+- `site/`        landing page and playground (GitHub Pages)
+- `.github/`     CI: test, build WebAssembly, deploy Pages
+
+## Keywords
+
+| Buriyani | Meaning |
+|---|---|
+| `buriyani_start` / `buriyani_finish` | program start / end |
+| `bath x = 5` | declare variable |
+| `kanna(...)` | print |
+| `nam` / `nathnam` | if / else |
+| `badagini_nam (c) {}` | while |
+| `hama (x : list) {}` | for each (lists, map keys, strings, or 0..n-1) |
+| `bada_piruna` / `thawa_ekak` | break / continue |
+| `recipe f(a) { serve a }` | function / return |
+| `ow` / `naha` / `his_pingana` | true / false / null |
+
+Built-ins: `dhiga`, `ekathu`, `wargaya`, `wachana`, `ganan`, `yathuru`.
+
+## License
+
+MIT

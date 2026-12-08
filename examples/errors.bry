@@ -1,0 +1,5 @@
+buriyani_start
+  bath rice = "basmati"
+  kanna(rice + " ready")
+  kanna(kukul)   // declare karala naha!
+buriyani_finish

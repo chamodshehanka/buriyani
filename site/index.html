@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buriyani Language</title>
+<meta name="claude:search" content="A landing page and live web playground for Buriyani, a parody high-level programming language with Sinhala-flavoured keywords, whose interpreter is written in Go and compiled to WebAssembly. Visitors write and run code in the browser, read the syntax menu and error list, compare it with C++, and see how the language runs on lower layers. Saffron and clay-pot colours with a dum-pot logo; similar to an esolang homepage or a language playground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, confident developer tool; a joke that actually runs.
+   IDEA: a sealed dum pot of biryani, cooked in layers, each layer an abstraction.
+   PICTURE: the live playground first; later the layered pot that shows how it runs.
+   COLOUR and TYPE: saffron field, clay-pot brown, chili red accent; Baloo 2 display, Hind body, JetBrains Mono code.
+   LAYOUT: nav, modest title over a wide playground, then menu, errors, proof, layers, install, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160b05);--ink:light-dark(#2a1208,#fbeedd);--mut:light-dark(#76563f,#c9a98e);--line:light-dark(#efdfcc,#3a2213);--saf:light-dark(#f4a50b,#3b1a09);--saf-ink:light-dark(#2a1208,#ffcf6e);--clay:light-dark(#2e1407,#0f0703);--chili:light-dark(#c81e1e,#ff6b5b);--soft:light-dark(#fff6e3,#24130a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin:10px 0 0}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button{font:600 15px Hind,sans-serif;min-height:44px;border-radius:999px;cursor:pointer;border:2px solid currentColor;padding:0 18px;background:none;color:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--chili);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gpot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a4a1f"/><stop offset="1" stop-color="#5a2410"/></linearGradient>
+<linearGradient id="glid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3514"/><stop offset="1" stop-color="#4a1d0b"/></linearGradient>
+<symbol id="logo" viewBox="0 0 120 120">
+<g fill="none" stroke="#f4a50b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 4c-6 0-7 4-7 8v3c0 4-2 6-6 6 4 0 6 2 6 6v3c0 4 1 8 7 8"/><path d="M70 4c6 0 7 4 7 8v3c0 4 2 6 6 6-4 0-6 2-6 6v3c0 4-1 8-7 8"/></g>
+<circle cx="60" cy="21" r="3.6" fill="#d7261e"/>
+<ellipse cx="60" cy="112" rx="38" ry="5" fill="#2a1208" opacity=".25"/>
+<path d="M26 64c0-14 15-22 34-22s34 8 34 22z" fill="url(#glid)"/>
+<path d="M34 58c3-7 13-11 26-11" fill="none" stroke="#c2703a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<circle cx="60" cy="41" r="5.5" fill="#4a1d0b"/>
+<rect x="19" y="61" width="82" height="9" rx="4.5" fill="#f3dfb7"/>
+<path d="M16 70h88c0 24-16 40-44 40S16 94 16 70z" fill="url(#gpot)"/>
+<path d="M24 76c1 12 8 22 20 27" fill="none" stroke="#d58a52" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+<path d="M20 82h80" stroke="#f4a50b" stroke-width="4"/>
+<path d="M53 90l-6 5 6 5M67 90l6 5-6 5" fill="none" stroke="#f3dfb7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol></defs></svg>
+
+<style>
+.top{background:var(--saf);color:var(--saf-ink)}
+nav{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:14px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 26px/1 "Baloo 2",sans-serif;margin-right:auto}
+.brand svg{width:44px;height:44px}.brand small{font:600 13px Hind,sans-serif;opacity:.75;margin-left:2px}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}nav .links a{color:inherit;text-decoration:none;font-weight:600;padding:8px 0}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{padding:clamp(20px,4vw,48px) max(5vw,16px) clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;max-width:18ch}
+.hero p{max-width:60ch;margin:12px 0 0;font-size:18px}
+.pill{display:inline-block;margin-bottom:14px;padding:4px 14px;border-radius:999px;border:2px solid currentColor;font:600 14px Hind,sans-serif}
+</style>
+<header class="top">
+<nav aria-label="Main">
+  <a class="brand" href="#play"><svg aria-hidden="true"><use href="#logo"/></svg>buriyani<small>.bry</small></a>
+  <div class="links"><a href="#play">Playground</a><a href="#menu">Syntax</a><a href="#proof">High-level?</a><a href="#layers">How it runs</a><a href="#faq">FAQ</a><a href="#install">Install</a></div>
+</nav>
+<div class="hero"><div class="wrap">
+  <span class="pill">Parody language, real interpreter</span>
+  <h1>A high-level language, slow cooked in Go.</h1>
+  <p>Buriyani has variables, recipes (functions), plates (lists), menus (maps) and a garbage collector. Write it below and press Kanna to run it right in your browser.</p>
+</div></div>
+</header>
+
+<style>
+.play{background:var(--saf);padding:0 max(5vw,16px) clamp(40px,6vw,80px)}
+.pg{max-width:1240px;margin:0 auto;background:var(--clay);color:#fbeedd;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -24px #2a120888}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid #ffffff1a}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+.chip{min-height:36px;padding:0 14px;border:1px solid #ffffff33;font-size:14px;color:#fbeedd}
+.chip[aria-pressed=true]{background:#f4a50b;color:#2a1208;border-color:#f4a50b}
+.run{background:#f4a50b;color:#2a1208;border-color:#f4a50b;font-size:16px;padding:0 22px}
+.run:disabled{opacity:.5;cursor:wait}.ghost{border:1px solid #ffffff40;color:#fbeedd;font-size:14px}
+.panes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:860px){.panes{grid-template-columns:minmax(0,1fr)}}
+.ed{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);min-height:400px;border-right:1px solid #ffffff1a}
+.gut{padding:16px 10px 16px 14px;text-align:right;color:#a4876f;font:14.5px/1.6 "JetBrains Mono",monospace;user-select:none;white-space:pre}
+.code{position:relative;overflow:hidden}
+.code pre,.code textarea{margin:0;padding:16px 16px 16px 6px;font-size:14.5px;line-height:1.6;white-space:pre;tab-size:2;position:absolute;inset:0;overflow:auto}
+.code pre{pointer-events:none;color:#fbeedd}
+.code textarea{background:transparent;color:transparent;caret-color:#f4a50b;border:0;resize:none;outline:none;width:100%;height:100%}
+.code textarea::selection{background:#f4a50b55;color:transparent}
+.k{color:#ffb627;font-weight:600}.b{color:#ff9a76}.s{color:#ffe0a3}.n{color:#ff6b5b}.c{color:#a4876f;font-style:italic}
+.out{display:flex;flex-direction:column;min-height:240px}
+.oh{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;color:#c9a98e;font-size:14px;border-bottom:1px solid #ffffff14}
+#out{margin:0;padding:16px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;flex:1;overflow:auto;max-height:420px}
+.err{color:#ff8a7a}.err b{color:#ff6b5b}.dim{color:#a4876f}
+.note{color:var(--saf-ink);opacity:.8;font-size:14px;margin:14px auto 0;max-width:1240px}
+@media(max-width:600px){.ed{min-height:340px}.bar .ghost{display:none}}
+</style>
+<section class="play" id="play" aria-label="Playground">
+<div class="pg">
+  <div class="bar">
+    <div class="chips" id="chips" role="group" aria-label="Examples"></div>
+    <button class="ghost" id="copy" type="button">Copy</button>
+    <button class="ghost" id="reset" type="button">Reset</button>
+    <button class="run" id="run" type="button" disabled>Kanna ▶</button>
+  </div>
+  <div class="panes">
+    <div class="ed">
+      <div class="gut" id="gut" aria-hidden="true">1</div>
+      <div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Buriyani code editor"></textarea></div>
+    </div>
+    <div class="out">
+      <div class="oh"><span>Output</span><span id="stat">Pot eka heat wenawa…</span></div>
+      <pre id="out" aria-live="polite"><span class="dim">Press Kanna ▶ (or Ctrl + Enter) to run.</span></pre>
+    </div>
+  </div>
+</div>
+<p class="note">Runs entirely in your browser: the Go interpreter is compiled to WebAssembly. Prices in the examples are made up.</p>
+</section>
+
+<style>
+.menu table{width:100%;border-collapse:collapse;margin-top:24px}
+.menu th{text-align:left;font:600 14px Hind,sans-serif;color:var(--mut);padding:8px 12px;border-bottom:2px solid var(--line)}
+.menu td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.menu td:first-child code{color:var(--chili);font-weight:600;white-space:nowrap}
+.menu td:nth-child(3){color:var(--mut)}
+.bi{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bi span{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
+.bi code{color:var(--chili);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}}
+</style>
+<section class="band menu" id="menu">
+<div class="wrap">
+  <h2>The menu</h2>
+  <p class="lead">Every keyword, with what it means and what you would write in other languages.</p>
+  <table class="stack">
+    <thead><tr><th>Buriyani</th><th>Meaning</th><th>Other languages</th></tr></thead>
+    <tbody id="kw"></tbody>
+  </table>
+  <h3 style="font-size:24px;margin-top:36px">Built-in recipes</h3>
+  <div class="bi" id="bi"></div>
+</div>
+</section>
+
+<style>
+.errs{background:var(--soft)}
+.el{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:2px 32px;margin-top:24px}
+.el div{padding:14px 0;border-bottom:1px solid var(--line)}
+.el b{font:600 15px "JetBrains Mono",monospace;color:var(--chili);display:block}
+.el span{color:var(--mut);font-size:16px}
+</style>
+<section class="band errs" id="errors">
+<div class="wrap">
+  <h2>Errors that tell you what got burnt</h2>
+  <p class="lead">Every error names the line and explains the problem in Singlish.</p>
+  <div class="el" id="el"></div>
+</div>
+</section>
+
+<style>
+.proof .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+@media(max-width:860px){.proof .grid{grid-template-columns:minmax(0,1fr)}}
+.cmp{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.cmp h3{font-size:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cmp h3 small{font:600 14px Hind,sans-serif;color:var(--mut)}
+.cmp pre{margin:0;padding:18px;background:var(--clay);color:#fbeedd;font-size:14px;line-height:1.6}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px 28px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--saf);box-shadow:inset 0 0 0 5px var(--chili)}
+.ticks b{display:block}
+</style>
+<section class="band proof" id="proof">
+<div class="wrap">
+  <h2>Is Buriyani high-level? Yes, by design.</h2>
+  <p class="lead">A high-level language hides the machine from you. Same program, two kitchens: add up some plates and print the total.</p>
+  <div class="grid">
+    <div class="cmp"><h3>Buriyani <small>6 lines</small></h3><pre id="cmpB"></pre></div>
+    <div class="cmp"><h3>C++ <small>12 lines</small></h3><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; plates = {3, 5, 2};
+    int total = 0;
+    for (int p : plates) {
+        total += p;
+    }
+    std::cout &lt;&lt; "Total plates: " &lt;&lt; total &lt;&lt; std::endl;
+    return 0;
+}</code></pre></div>
+  </div>
+  <ul class="ticks">
+    <li><b>No memory management</b>No pointers, malloc or free. Go's garbage collector cleans the plates.</li>
+    <li><b>Dynamic types</b><code>bath x = 5</code> then <code>x = "kukul"</code> is fine.</li>
+    <li><b>Built-in data structures</b>Lists, maps and strings out of the box.</li>
+    <li><b>First-class recipes</b>Functions are values, with closures and recursion.</li>
+    <li><b>No compile step</b>A tree-walking interpreter runs your code directly.</li>
+    <li><b>Runs anywhere</b>Terminal CLI or the browser, from one Go codebase.</li>
+  </ul>
+  <p class="lead" style="margin-top:24px">C++ is longer here because it gives you control: exact types, memory and speed. That is why game engines and trading systems use it. High-level and low-level are different tools, not different levels of skill.</p>
+</div>
+</section>
+
+<style>
+.layers{background:var(--clay);color:#fbeedd}
+.layers .lead{color:#c9a98e}
+.pot{margin-top:32px;display:grid;gap:6px;max-width:900px}
+.ly{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 22px;border-radius:14px;color:#2a1208}
+.ly b{font:800 20px/1.2 "Baloo 2",sans-serif}.ly span{font-size:15px;grid-column:1}.ly i{font:600 13px Hind,sans-serif;font-style:normal;grid-row:1/3;grid-column:2;opacity:.75;text-align:right}
+.ly:nth-child(1){background:#ffe7a8;margin-inline:0 0}.ly:nth-child(2){background:#f8c04a}.ly:nth-child(3){background:#e98a2c}.ly:nth-child(4){background:#b9541f;color:#fff3e2}.ly:nth-child(5){background:#6e2b10;color:#fff3e2}
+@media(max-width:600px){.ly{grid-template-columns:minmax(0,1fr)}.ly i{grid-row:auto;grid-column:1;text-align:left}}
+.layers blockquote{margin:28px 0 0;font:800 clamp(22px,3vw,30px)/1.2 "Baloo 2",sans-serif;color:#ffcf6e;max-width:30ch}
+</style>
+<section class="band layers" id="layers">
+<div class="wrap">
+  <h2>How Buriyani runs: layer by layer, like a good dum</h2>
+  <p class="lead">From the top layer you write, down to the bottom layer the CPU understands.</p>
+  <div class="pot">
+    <div class="ly"><b>Your .bry code</b><span>bath, nam, kanna, recipe…</span><i>highest</i></div>
+    <div class="ly"><b>Buriyani interpreter</b><span>Lexer, parser and tree-walking evaluator, written in Go</span><i>Go</i></div>
+    <div class="ly"><b>WebAssembly</b><span>Compiled with GOOS=js GOARCH=wasm</span><i>bytecode</i></div>
+    <div class="ly"><b>Browser engine</b><span>For example V8 in Chrome, written in C++</span><i>C++</i></div>
+    <div class="ly"><b>Machine code</b><span>Instructions your CPU actually runs</span><i>lowest</i></div>
+  </div>
+  <blockquote>Every high-level language sits on low-level layers. That's not basic. That's the foundation.</blockquote>
+</div>
+</section>
+
+<style>
+.bench .rows{display:grid;gap:22px;margin-top:28px;max-width:900px}
+.bench h3{font-size:20px;margin-bottom:8px}
+.bar2{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px;margin-top:6px}
+.bar2 .t{height:18px;border-radius:9px;background:var(--line);overflow:hidden}.bar2 .t i{display:block;height:100%;border-radius:9px;background:var(--chili)}
+.bar2 .t i.bry{background:var(--saf)}:root[data-theme=dark] .bar2 .t i.bry{background:#f4a50b}
+.bar2 span:last-child{text-align:right;white-space:nowrap;color:var(--mut)}
+.bench .cap{color:var(--mut);font-size:15px;margin:6px 0 0}
+.bench small{display:block;color:var(--mut);margin-top:22px;font-size:14px}
+</style>
+<section class="band bench" id="bench">
+<div class="wrap">
+  <h2>Benchmarks (very scientific)</h2>
+  <p class="lead">We measured what matters.</p>
+  <div class="rows" id="rows"></div>
+  <small>These are jokes, not measurements. For real speed, use C++. For lunch, use buriyani.</small>
+</div>
+</section>
+
+<style>
+.faq{background:var(--soft)}
+.faq .qs{max-width:820px;margin-top:24px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font:600 19px/1.3 "Baloo 2",sans-serif;padding:14px 0;min-height:44px}
+.faq details p{margin:0 0 16px;color:var(--mut);max-width:65ch}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.road div{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:16px 18px}
+.road b{font:800 20px "Baloo 2",sans-serif;display:block}.road em{font-style:normal;color:var(--chili);font-weight:600;font-size:14px}
+.road span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+</style>
+<section class="band faq" id="faq">
+<div class="wrap">
+  <h2>Frequently asked at the counter</h2>
+  <div class="qs" id="qs"></div>
+  <h3 style="font-size:26px;margin-top:40px">Roadmap</h3>
+  <div class="road" id="road"></div>
+</div>
+</section>
+
+<style>
+.inst .cmd{display:flex;align-items:center;gap:10px;background:var(--clay);color:#fbeedd;border-radius:14px;padding:8px 8px 8px 18px;margin-top:14px;max-width:820px}
+.inst .cmd pre{margin:0;flex:1;font-size:14.5px;padding:8px 0}
+.inst .cmd button{border:1px solid #ffffff40;font-size:14px;flex:none}
+.inst small{display:block;color:var(--mut);margin-top:14px;font-size:14px}
+</style>
+<section class="band inst" id="install">
+<div class="wrap">
+  <h2>Cook it in your terminal</h2>
+  <p class="lead">The same interpreter ships as a CLI. Save your code as a .bry file and run it.</p>
+  <div class="cmd"><pre><code>go install github.com/chamodshehanka/buriyani/cmd/buriyani@latest</code></pre><button type="button" data-copy>Copy</button></div>
+  <div class="cmd"><pre><code>buriyani run hello.bry</code></pre><button type="button" data-copy>Copy</button></div>
+  <small>Needs Go 1.22 or newer. Source code, issues and pull requests: <a href="https://github.com/chamodshehanka/buriyani">github.com/chamodshehanka/buriyani</a></small>
+</div>
+</section>
+
+<style>
+footer{background:var(--saf);color:var(--saf-ink);padding:36px max(5vw,16px)}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center}
+footer svg{width:56px;height:56px;flex:none}
+footer p{margin:0;max-width:62ch}footer p b{font-family:"Baloo 2",sans-serif;font-size:20px}
+</style>
+<footer>
+<div class="wrap">
+  <svg aria-hidden="true"><use href="#logo"/></svg>
+  <p><b>Buriyani is written in Go, compiled to WebAssembly, and run by a browser engine written in C++.</b><br>A parody language by Chamod Shehanka. Not affiliated with any restaurant. No chickens were harmed during compilation. Draft v0.1 "Chicken Dum".</p>
+</div>
+</footer>
+
+<script src="wasm_exec.js"></script>
+<script>
+{
+const EX = {
+  Hello: `buriyani_start
+  kanna("Ayubowan, Buriyani!")
+buriyani_finish`,
+  Order: `buriyani_start
+  // Lunch order eka
+  bath plates = 3
+  bath price = 1250
+  bath total = plates * price
+
+  nam (total > 3000) {
+    kanna("Loku order ekak! Total: Rs.", total)
+  } nathnam {
+    kanna("Total: Rs.", total)
+  }
+buriyani_finish`,
+  Recipes: `buriyani_start
+  // Recipe (function) ekak, recursion ekka
+  recipe layers(n) {
+    nam (n < 2) { serve n }
+    serve layers(n - 1) + layers(n - 2)
+  }
+
+  hama (i : 10) {
+    kanna("Layer", i, "=>", layers(i))
+  }
+buriyani_finish`,
+  Menu: `buriyani_start
+  bath menu = {"chicken": 1250, "mutton": 1800, "egg": 900}
+  bath order = ["chicken", "chicken", "egg"]
+  bath total = 0
+
+  hama (item : order) {
+    total = total + menu[item]
+  }
+
+  ekathu(order, "wattalappan")
+  kanna("Order eka:", order)
+  kanna("Bill eka: Rs.", total)
+  kanna("Dessert eke milak:", menu["wattalappan"])
+buriyani_finish`,
+  Dessert: `buriyani_start
+  // Hidden recipes. Shhh.
+  bath total = 3400
+  kanna("Bill eka (service charge ekka): Rs.", bill(total))
+  wattalappan()
+buriyani_finish`,
+  Errors: `buriyani_start
+  bath rice = "basmati"
+  kanna(rice + " ready")
+  kanna(kukul)   // declare karala naha!
+buriyani_finish`
+};
+const KW = [
+  ["buriyani_start … buriyani_finish","Open and seal the pot","program start / end"],
+  ["bath x = 5","Rice: declare a variable","let x = 5"],
+  ["x = x + 1","Change a value","x = x + 1"],
+  ["kanna(a, b)","Eat: print to output","print(a, b)"],
+  ["nam (c) { } nathnam { }","If / otherwise","if / else"],
+  ["nathnam nam (c) { }","Otherwise if","else if"],
+  ["badagini_nam (c) { }","While hungry: loop","while (c)"],
+  ["hama (x : list) { }","For every item","for x in list"],
+  ["bada_piruna / thawa_ekak","Stomach full / one more","break / continue"],
+  ["recipe f(a) { serve a }","A recipe that serves a value","function / return"],
+  ["ow / naha / his_pingana","Yes / no / empty plate","true / false / null"],
+  ["[1, 2] / {\"k\": v}","Pingana (plate) / menu","list / map"],
+  ["// comment","Notes for the cook","// comment"]
+];
+const BI = [["dhiga(x)","length"],["ekathu(list, x)","append"],["wargaya(x)","type name"],["wachana(x)","to string"],["ganan(x)","to number"],["yathuru(menu)","map keys"],["bill(n)","adds the 10% service charge, as always"],["wattalappan()","dessert (easter egg)"]];
+const ERR = [
+  ["BathPichchilaError","The rice got burnt: a syntax error, like a missing } or quote."],
+  ["IngredientMissingError","You used a name that was never declared with bath."],
+  ["KukulBathMixError","Type error: you tried to mix things that don't go together."],
+  ["HisPinganaError","Empty plate: division by zero or an index past the end."],
+  ["PotOverflowError","An endless loop or recursion with no base case."],
+  ["RecipeError","A recipe got the wrong number of ingredients (arguments)."]
+];
+const TIPS = ["Read the line number first. The chef always says where it burnt.","Every { needs a }. Like every buriyani needs a raita.","Declare with bath before you use it. You can't eat rice you didn't cook.","Even C++ programmers get errors. They just get longer ones."];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEYS = new Set(["buriyani_start","buriyani_finish","bath","nam","nathnam","badagini_nam","hama","bada_piruna","thawa_ekak","recipe","serve","ow","naha","his_pingana"]);
+const BUILT = new Set(["kanna","dhiga","ekathu","wargaya","wachana","ganan","yathuru","bill","wattalappan"]);
+const hi = src => src.replace(/(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|([^\/"\w]+|.)/g, (m, c, s, n, w) => {
+  if (c) return `<span class="c">${esc(c)}</span>`;
+  if (s) return `<span class="s">${esc(s)}</span>`;
+  if (n) return `<span class="n">${n}</span>`;
+  if (w) return KEYS.has(w) ? `<span class="k">${w}</span>` : BUILT.has(w) ? `<span class="b">${w}</span>` : w;
+  return esc(m);
+});
+
+const $ = id => document.getElementById(id);
+const src = $("src"), hl = $("hl"), gut = $("gut"), out = $("out"), stat = $("stat"), runBtn = $("run");
+let current = "Hello";
+
+function paint() {
+  hl.innerHTML = hi(src.value) + "\n";
+  const n = src.value.split("\n").length;
+  gut.textContent = Array.from({length: n}, (_, i) => i + 1).join("\n");
+}
+function sync() { hl.scrollTop = src.scrollTop; hl.scrollLeft = src.scrollLeft; gut.style.transform = `translateY(${-src.scrollTop}px)`; }
+function load(name) {
+  current = name; src.value = EX[name]; paint(); sync();
+  for (const b of $("chips").children) b.setAttribute("aria-pressed", b.dataset.ex === name);
+  try { localStorage.setItem("bry-ex", name); } catch (e) {}
+}
+$("chips").innerHTML = Object.keys(EX).map(k => `<button type="button" class="chip" data-ex="${k}" aria-pressed="false">${k}</button>`).join("");
+$("chips").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) load(b.dataset.ex); });
+src.addEventListener("input", () => { paint(); try { localStorage.setItem("bry-draft", src.value); } catch (e) {} });
+src.addEventListener("scroll", sync);
+src.addEventListener("keydown", e => {
+  if (e.key === "Tab") { e.preventDefault(); src.setRangeText("  ", src.selectionStart, src.selectionEnd, "end"); paint(); }
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
+});
+$("reset").addEventListener("click", () => load(current));
+async function copyText(t, btn) { try { await navigator.clipboard.writeText(t); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Select and copy"; } setTimeout(() => btn.textContent = "Copy", 1600); }
+$("copy").addEventListener("click", e => copyText(src.value, e.currentTarget));
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.previousElementSibling.textContent, b)));
+
+function run() {
+  if (!window.buriyaniRun) return;
+  const t0 = performance.now();
+  const r = window.buriyaniRun(src.value);
+  const ms = (performance.now() - t0).toFixed(1);
+  let html = r.output ? esc(r.output) : "";
+  if (r.error) {
+    const m = r.error.match(/^(\w+)(.*)$/s);
+    html += `<span class="err"><b>${esc(m ? m[1] : "Error")}</b>${esc(m ? m[2] : r.error)}</span>`;
+  }
+  out.innerHTML = html || `<span class="dim">(no output)</span>`;
+  stat.textContent = r.error ? `Burnt in ${ms} ms` : `Served hot in ${ms} ms`;
+  if (r.error) out.insertAdjacentHTML("beforeend", `\n\n<span class="dim">Chef's tip: ${esc(TIPS[Math.floor(Math.random() * TIPS.length)])}</span>`);
+}
+runBtn.addEventListener("click", run);
+
+$("kw").innerHTML = KW.map(([a, b, c]) => `<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td><td><code>${esc(c)}</code></td></tr>`).join("");
+$("bi").innerHTML = BI.map(([a, b]) => `<span><code>${esc(a)}</code> ${esc(b)}</span>`).join("");
+$("el").innerHTML = ERR.map(([a, b]) => `<div><b>${a}</b><span>${esc(b)}</span></div>`).join("");
+const BENCH = [
+  ["Raw speed", [["C++",100,"fast"],["Buriyani",3,"lunch pace"]], "C++ wins. We are not even close. Respect."],
+  ["Aroma", [["C++",0,"none"],["Buriyani",100,"strong"]], "Measured from the next desk."],
+  ["Lines for hello world", [["C++",30,"5 lines"],["Buriyani",18,"3 lines"]], "Shorter is not better. It is just shorter."],
+  ["Runs on paper", [["C++",0,"no"],["Buriyani",0,"no"]], "A tie. Code needs a computer. Every language agrees."]
+];
+$("rows").innerHTML = BENCH.map(([t, bars, cap]) => `<div><h3>${t}</h3>${bars.map(([n, v, l]) => `<div class="bar2"><span>${n}</span><div class="t"><i class="${n === "Buriyani" ? "bry" : ""}" style="width:${Math.max(v, 1)}%"></i></div><span>${l}</span></div>`).join("")}<p class="cap">${cap}</p></div>`).join("");
+const QS = [
+  ["Is Buriyani a real programming language?","Yes and no. The lexer, parser and interpreter are real and written in Go. The keywords are the joke."],
+  ["Is Buriyani entry level?","Every language is entry level on your first day. What you build with it decides the level."],
+  ["Can I write Buriyani on paper?","You can write it. Running it needs a computer, the same as every other language."],
+  ["Chicken or mutton?","Both are valid. Egg compiles too. Vegetable buriyani is planned for v0.4."],
+  ["Is it production ready?","Only for production of lunch."],
+  ["Can interns ship Buriyani code straight to production?","No. Every pot gets tasted by a senior chef before it leaves the kitchen. Same rule in every language: interns write code, senior engineers review it, then it ships. If unreviewed code burns in production, the process failed, not the intern."],
+  ["Why Go?","Fast builds, a garbage collector, and it compiles to WebAssembly so the whole thing runs in your browser. Also, the chef likes Go."]
+];
+$("qs").innerHTML = QS.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+const ROAD = [
+  ["v0.1 Chicken Dum","Now","Variables, recipes, plates, menus, errors."],
+  ["v0.2 Mutton","Next","Modules. Takes longer to cook, as expected."],
+  ["v0.3 Lamprais","Later","Async, wrapped in a banana leaf."],
+  ["v1.0 Kottu","Someday","Concurrency. You will hear it before you see it."]
+];
+$("road").innerHTML = ROAD.map(([a, w, b]) => `<div><em>${w}</em><b>${a}</b><span>${b}</span></div>`).join("");
+$("cmpB").innerHTML = hi(`buriyani_start
+  bath plates = [3, 5, 2]
+  bath total = 0
+  hama (p : plates) { total = total + p }
+  kanna("Total plates:", total)
+buriyani_finish`);
+
+let saved = null, savedEx = null;
+try { saved = localStorage.getItem("bry-draft"); savedEx = localStorage.getItem("bry-ex"); } catch (e) {}
+load(EX[savedEx] ? savedEx : "Hello");
+if (saved) { src.value = saved; paint(); }
+
+const MSG = ["Soaking the basmati…","Marinating the AST…","Frying the onions…","Sealing the dum…","Pot eka heat wenawa…"];
+async function boot() {
+  try {
+    if (typeof Go === "undefined") throw new Error("wasm_exec.js did not load");
+    const res = await fetch("buriyani.wasm");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const total = +res.headers.get("Content-Length") || 0;
+    const reader = res.body.getReader(); const chunks = []; let got = 0;
+    for (;;) {
+      const {done, value} = await reader.read(); if (done) break;
+      chunks.push(value); got += value.length;
+      stat.textContent = `${MSG[Math.floor(got / 400000) % MSG.length]} ${(got / 1048576).toFixed(1)}${total ? " / " + (total / 1048576).toFixed(1) : ""} MB`;
+    }
+    const bytes = new Uint8Array(got); let off = 0; for (const c of chunks) { bytes.set(c, off); off += c.length; }
+    const go = new Go();
+    const {instance} = await WebAssembly.instantiate(bytes, go.importObject);
+    go.run(instance);
+    for (let i = 0; i < 50 && !window.buriyaniRun; i++) await new Promise(r => setTimeout(r, 20));
+    if (!window.buriyaniRun) throw new Error("interpreter did not start");
+    runBtn.disabled = false; stat.textContent = "Ready. Bath lesthi.";
+  } catch (e) {
+    stat.textContent = "Could not load";
+    out.innerHTML = `<span class="err"><b>LoadError</b>: ${esc(String(e.message || e))}</span>`;
+  }
+}
+boot();
+}
+</script>
+</body>
+</html>

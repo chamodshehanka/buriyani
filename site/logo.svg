@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Buriyani Language logo: a sealed dum pot with steam shaped like curly braces">
+  <defs>
+    <linearGradient id="pot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a4a1f"/>
+      <stop offset="1" stop-color="#5a2410"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a3514"/>
+      <stop offset="1" stop-color="#4a1d0b"/>
+    </linearGradient>
+  </defs>
+  <!-- steam: { } -->
+  <g fill="none" stroke="#f4a50b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 4c-6 0-7 4-7 8v3c0 4-2 6-6 6 4 0 6 2 6 6v3c0 4 1 8 7 8"/>
+    <path d="M70 4c6 0 7 4 7 8v3c0 4 2 6 6 6-4 0-6 2-6 6v3c0 4-1 8-7 8"/>
+  </g>
+  <circle cx="60" cy="21" r="3.6" fill="#d7261e"/>
+  <!-- shadow -->
+  <ellipse cx="60" cy="112" rx="38" ry="5" fill="#2a1208" opacity=".25"/>
+  <!-- lid -->
+  <path d="M26 64c0-14 15-22 34-22s34 8 34 22z" fill="url(#lid)"/>
+  <path d="M34 58c3-7 13-11 26-11" fill="none" stroke="#c2703a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <circle cx="60" cy="41" r="5.5" fill="#4a1d0b"/>
+  <!-- dough seal (dum) -->
+  <rect x="19" y="61" width="82" height="9" rx="4.5" fill="#f3dfb7"/>
+  <!-- pot body -->
+  <path d="M16 70h88c0 24-16 40-44 40S16 94 16 70z" fill="url(#pot)"/>
+  <path d="M24 76c1 12 8 22 20 27" fill="none" stroke="#d58a52" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+  <!-- saffron band with code chevrons -->
+  <path d="M20 82h80" stroke="#f4a50b" stroke-width="4"/>
+  <path d="M53 90l-6 5 6 5M67 90l6 5-6 5" fill="none" stroke="#f3dfb7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

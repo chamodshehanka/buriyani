@@ -1,0 +1,12 @@
+buriyani_start
+  // Lunch order eka
+  bath plates = 3
+  bath price = 1250
+  bath total = plates * price
+
+  nam (total > 3000) {
+    kanna("Loku order ekak! Total: Rs.", total)
+  } nathnam {
+    kanna("Total: Rs.", total)
+  }
+buriyani_finish

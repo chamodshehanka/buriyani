@@ -1,0 +1,11 @@
+buriyani_start
+  // Recipe (function) ekak, recursion ekka
+  recipe layers(n) {
+    nam (n < 2) { serve n }
+    serve layers(n - 1) + layers(n - 2)
+  }
+
+  hama (i : 10) {
+    kanna("Layer", i, "=>", layers(i))
+  }
+buriyani_finish
