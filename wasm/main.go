@@ -1,7 +1,9 @@
 //go:build js && wasm
 
 // Package main exposes the Buriyani interpreter to the browser as
-// window.buriyaniRun(source) -> { output, error }.
+// window.buriyaniRun(source, input?) -> { output, error }.
+// input, if given, holds the answers for ahanna(), one per line. Each answer
+// is echoed after its prompt so the output reads like a terminal session.
 package main
 
 import (
@@ -19,7 +21,12 @@ func main() {
 			res["error"] = "source code ekak dunne naha"
 			return js.ValueOf(res)
 		}
-		err := lang.Run(args[0].String(), &out)
+		opts := lang.Options{Out: &out, MaxSteps: lang.DefaultMaxSteps}
+		if len(args) > 1 && args[1].Type() == js.TypeString {
+			opts.In = strings.NewReader(args[1].String())
+			opts.Echo = true
+		}
+		err := lang.RunWith(args[0].String(), opts)
 		res["output"] = out.String()
 		if err != nil {
 			res["error"] = err.Error()

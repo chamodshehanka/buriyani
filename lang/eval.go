@@ -1,6 +1,7 @@
 package lang
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -152,12 +153,20 @@ func (e *Env) set(name string, v Value) bool {
 type Interp struct {
 	Out      io.Writer
 	MaxSteps int
+	echo     bool
+	in       *lineReader
 	steps    int
 	depth    int
 	globals  *Env
 }
 
-const maxDepth = 400
+const (
+	maxDepth = 400
+	// maxStringLen caps strings built with "text" * n.
+	maxStringLen = 16 << 20
+	// DefaultMaxSteps is the step budget used by Run and RunWithIO.
+	DefaultMaxSteps = 5_000_000
+)
 
 type ctrl int
 
@@ -172,13 +181,45 @@ func rtErr(kind string, line int, format string, a ...any) *BError {
 	return &BError{Kind: kind, Msg: fmt.Sprintf(format, a...), Line: line}
 }
 
+// Options configures RunWith.
+type Options struct {
+	// In is where ahanna() reads its answers, one line per call. It is read
+	// one byte at a time and never read past the last answer used, so the
+	// same reader can be passed to several runs. Wrap slow sources such as
+	// os.Stdin in a bufio.Reader. Nil means the program has no input.
+	In io.Reader
+	// Out receives kanna() output and ahanna() prompts. If it has a
+	// Flush() error method, it is flushed before every ahanna() read.
+	Out io.Writer
+	// MaxSteps stops runaway programs with a PotOverflowError. 0 means no limit.
+	MaxSteps int
+	// Echo writes each answer to Out after reading it, so the output reads
+	// like a terminal session even when the input is not typed live.
+	Echo bool
+}
+
 // Run parses and executes a Buriyani program, writing output to out.
+// ahanna() calls fail with an AhannaError; use RunWithIO or RunWith to give
+// the program input.
 func Run(src string, out io.Writer) error {
+	return RunWith(src, Options{Out: out, MaxSteps: DefaultMaxSteps})
+}
+
+// RunWithIO is Run with input: ahanna() reads its answers from input.
+func RunWithIO(src string, input io.Reader, out io.Writer) error {
+	return RunWith(src, Options{In: input, Out: out, MaxSteps: DefaultMaxSteps})
+}
+
+// RunWith parses and executes a Buriyani program with the given options.
+func RunWith(src string, o Options) error {
 	prog, err := Parse(src)
 	if err != nil {
 		return err
 	}
-	in := &Interp{Out: out, MaxSteps: 5_000_000}
+	in := &Interp{Out: o.Out, MaxSteps: o.MaxSteps, echo: o.Echo}
+	if o.In != nil {
+		in.in = newLineReader(o.In)
+	}
 	in.globals = NewEnv(nil)
 	for name, b := range builtins {
 		in.globals.vars[name] = b
@@ -280,6 +321,7 @@ func (in *Interp) exec(n Node, env *Env) (ctrl, Value, error) {
 			return ctrlNone, nil, err
 		}
 		var items []Value
+		count := -1.0
 		switch x := it.(type) {
 		case *List:
 			items = append(items, x.Items...)
@@ -292,13 +334,25 @@ func (in *Interp) exec(n Node, env *Env) (ctrl, Value, error) {
 				items = append(items, string(r))
 			}
 		case float64:
-			for i := 0; i < int(x); i++ {
-				items = append(items, float64(i))
-			}
+			// Counted lazily, so a huge number cannot allocate a huge slice first.
+			// Fractional counts truncate, so 2.5 runs twice.
+			count = math.Trunc(x)
 		default:
 			return ctrlNone, nil, rtErr("KukulBathMixError", s.Line, "'hama' walata pingana, menu, wachana hari ganan witharai. Labune %s.", TypeName(it))
 		}
-		for _, item := range items {
+		for i := 0; ; i++ {
+			var item Value
+			if count >= 0 || math.IsNaN(count) {
+				if !(float64(i) < count) {
+					break
+				}
+				item = float64(i)
+			} else {
+				if i >= len(items) {
+					break
+				}
+				item = items[i]
+			}
 			scope := NewEnv(env)
 			scope.vars[s.Var] = item
 			ct, v, err := in.execList(s.Body.Stmts, scope)
@@ -310,6 +364,9 @@ func (in *Interp) exec(n Node, env *Env) (ctrl, Value, error) {
 			}
 			if ct == ctrlReturn {
 				return ct, v, nil
+			}
+			if err := in.tick(s.Line); err != nil {
+				return ctrlNone, nil, err
 			}
 		}
 	case *BreakStmt:
@@ -528,7 +585,17 @@ func infix(op string, l, r Value, line int) (Value, error) {
 		}
 	}
 	if s, ok := l.(string); ok && op == "*" && rok {
-		return strings.Repeat(s, int(math.Max(0, rf))), nil
+		if math.IsNaN(rf) {
+			return nil, rtErr("KukulBathMixError", line, "Wachanayak NaN parak wadi karanna ba.")
+		}
+		n := math.Max(0, math.Floor(rf))
+		if s == "" || n == 0 {
+			return "", nil
+		}
+		if n > float64(maxStringLen/len(s)) {
+			return nil, rtErr("PotOverflowError", line, "Wachana eka godak loku wenawa (%s parak). Pot ekata ehema danna ba.", Show(rf))
+		}
+		return strings.Repeat(s, int(n)), nil
 	}
 	return nil, rtErr("KukulBathMixError", line, "%s %s %s karanna ba. Kukul saha bath wenama pinganwala.", TypeName(l), op, TypeName(r))
 }
@@ -623,12 +690,21 @@ func (in *Interp) setIndex(t *IndexExpr, v Value, env *Env) error {
 
 var builtins map[string]*Builtin
 
+const noInputMsg = "Input ekak naha, eka nisa 'ahanna' ta uththarayak ganna ba."
+
 func init() {
-	argN := func(name string, n int, line int, args []Value) error {
-		if len(args) != n {
-			return rtErr("RecipeError", line, "'%s' ekata ingredients %d ona, eth dunne %d.", name, n, len(args))
+	argRange := func(name string, lo, hi int, line int, args []Value) error {
+		if len(args) >= lo && len(args) <= hi {
+			return nil
 		}
-		return nil
+		want := strconv.Itoa(lo)
+		if hi != lo {
+			want = fmt.Sprintf("%d-%d", lo, hi)
+		}
+		return rtErr("RecipeError", line, "'%s' ekata ingredients %s ona, eth dunne %d.", name, want, len(args))
+	}
+	argN := func(name string, n int, line int, args []Value) error {
+		return argRange(name, n, n, line, args)
 	}
 	builtins = map[string]*Builtin{
 		// kanna: print ("eat")
@@ -639,6 +715,42 @@ func init() {
 			}
 			fmt.Fprintln(in.Out, strings.Join(parts, " "))
 			return null, nil
+		}},
+		// ahanna: asks a question and reads one line of input ("ask").
+		// Returns his_pingana once the input runs out.
+		"ahanna": {"ahanna", func(in *Interp, line int, args []Value) (Value, error) {
+			if err := argRange("ahanna", 0, 1, line, args); err != nil {
+				return nil, err
+			}
+			prompt := ""
+			if len(args) == 1 {
+				p, ok := args[0].(string)
+				if !ok {
+					return nil, rtErr("KukulBathMixError", line, "'ahanna' prompt eka wachanayak wenna ona, %s newei.", TypeName(args[0]))
+				}
+				prompt = p
+			}
+			if in.in == nil {
+				return nil, rtErr("AhannaError", line, noInputMsg)
+			}
+			fmt.Fprint(in.Out, prompt)
+			if f, ok := in.Out.(interface{ Flush() error }); ok {
+				f.Flush()
+			}
+			answer, ok, err := in.in.readLine()
+			if errors.Is(err, errNoInput) {
+				return nil, rtErr("AhannaError", line, noInputMsg)
+			}
+			if err != nil {
+				return nil, rtErr("AhannaError", line, "Input eka kiyawanna ba: %v", err)
+			}
+			if in.echo {
+				fmt.Fprintln(in.Out, answer)
+			}
+			if !ok {
+				return null, nil
+			}
+			return answer, nil
 		}},
 		// dhiga: length
 		"dhiga": {"dhiga", func(in *Interp, line int, args []Value) (Value, error) {
@@ -691,7 +803,7 @@ func init() {
 				return x, nil
 			case string:
 				f, err := strconv.ParseFloat(strings.TrimSpace(x), 64)
-				if err != nil {
+				if err != nil || math.IsInf(f, 0) || math.IsNaN(f) {
 					return nil, rtErr("KukulBathMixError", line, "\"%s\" ganan ekak newei.", x)
 				}
 				return f, nil

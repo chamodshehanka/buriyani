@@ -130,8 +130,10 @@ func (n *FuncLit) LineNo() int      { return n.Line }
 // ---------- Parser ----------
 
 type parser struct {
-	toks []Token
-	pos  int
+	toks  []Token
+	pos   int
+	loops int // loops around the current statement, inside the current recipe
+	funcs int // recipes around the current statement
 }
 
 // Parse turns Buriyani source into a program tree.
@@ -251,7 +253,7 @@ func (p *parser) statement() Node {
 		p.expect("(")
 		cond := p.expr(0)
 		p.expect(")")
-		s = &WhileStmt{Cond: cond, Body: p.block(), Line: t.Line}
+		s = &WhileStmt{Cond: cond, Body: p.loopBody(), Line: t.Line}
 	case p.is("hama"):
 		p.next()
 		p.expect("(")
@@ -259,14 +261,23 @@ func (p *parser) statement() Node {
 		p.expect(":")
 		it := p.expr(0)
 		p.expect(")")
-		s = &ForEachStmt{Var: v, Iter: it, Body: p.block(), Line: t.Line}
+		s = &ForEachStmt{Var: v, Iter: it, Body: p.loopBody(), Line: t.Line}
 	case p.is("bada_piruna"):
+		if p.loops == 0 {
+			p.fail("'bada_piruna' (break) loop ekak athule witharai liyanna puluwan.")
+		}
 		p.next()
 		s = &BreakStmt{Line: t.Line}
 	case p.is("thawa_ekak"):
+		if p.loops == 0 {
+			p.fail("'thawa_ekak' (continue) loop ekak athule witharai liyanna puluwan.")
+		}
 		p.next()
 		s = &ContinueStmt{Line: t.Line}
 	case p.is("serve"):
+		if p.funcs == 0 {
+			p.fail("'serve' (return) recipe ekak athule witharai liyanna puluwan.")
+		}
 		p.next()
 		var v Node
 		if !p.is(";") && !p.is("}") && p.cur().Line == t.Line {
@@ -322,7 +333,19 @@ func (p *parser) funcRest(name string, line int) *FuncLit {
 		}
 	}
 	p.next()
-	return &FuncLit{Name: name, Params: params, Body: p.block(), Line: line}
+	loops := p.loops
+	p.loops = 0
+	p.funcs++
+	body := p.block()
+	p.funcs--
+	p.loops = loops
+	return &FuncLit{Name: name, Params: params, Body: body, Line: line}
+}
+
+func (p *parser) loopBody() *Block {
+	p.loops++
+	defer func() { p.loops-- }()
+	return p.block()
 }
 
 var prec = map[string]int{
