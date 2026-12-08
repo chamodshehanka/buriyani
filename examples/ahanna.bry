@@ -1,0 +1,14 @@
+buriyani_start
+  bath name = ahanna("Nama mokakda? ")
+  bath age = ganan(ahanna("Wayasa keeyada? "))
+
+  kanna("Ayubowan", name + "!")
+  kanna("Next year you will be", age + 1)
+
+  bath hungry = ahanna("Kottu kanna one da? (ow/naha): ")
+  nam (hungry == "ow") {
+    kanna("Hari! Kottu ekak enawa!")
+  } nathnam {
+    kanna("Ehenam tea ekak bonna!")
+  }
+buriyani_finish

@@ -1,6 +1,7 @@
 package lang
 
 import (
+	"bufio"
 	"fmt"
 	"io"
 	"math"
@@ -150,6 +151,7 @@ func (e *Env) set(name string, v Value) bool {
 
 // Interp runs Buriyani programs.
 type Interp struct {
+	In       *bufio.Reader
 	Out      io.Writer
 	MaxSteps int
 	steps    int
@@ -173,12 +175,22 @@ func rtErr(kind string, line int, format string, a ...any) *BError {
 }
 
 // Run parses and executes a Buriyani program, writing output to out.
+// Programs that need interactive input should use RunWithIO.
 func Run(src string, out io.Writer) error {
+	return RunWithIO(src, nil, out)
+}
+
+// RunWithIO parses and executes a Buriyani program using the supplied input
+// and output streams. The input reader is shared across all ahanna() calls.
+func RunWithIO(src string, input io.Reader, out io.Writer) error {
 	prog, err := Parse(src)
 	if err != nil {
 		return err
 	}
 	in := &Interp{Out: out, MaxSteps: 5_000_000}
+	if input != nil {
+		in.In = bufio.NewReader(input)
+	}
 	in.globals = NewEnv(nil)
 	for name, b := range builtins {
 		in.globals.vars[name] = b
@@ -639,6 +651,30 @@ func init() {
 			}
 			fmt.Fprintln(in.Out, strings.Join(parts, " "))
 			return null, nil
+		}},
+		// ahanna: asks the user a question and reads one line from input.
+		"ahanna": {"ahanna", func(in *Interp, line int, args []Value) (Value, error) {
+			if len(args) > 1 {
+				return nil, rtErr("RecipeError", line, "'ahanna' ekata prompt ekak witharai denna puluwan.")
+			}
+			if len(args) == 1 {
+				prompt, ok := args[0].(string)
+				if !ok {
+					return nil, rtErr("KukulBathMixError", line, "'ahanna' prompt eka wachanayak wenna ona.")
+				}
+				fmt.Fprint(in.Out, prompt)
+			}
+			if in.In == nil {
+				return nil, rtErr("AhannaError", line, "Input stream ekak naha. 'ahanna' CLI eken run karanna.")
+			}
+			answer, err := in.In.ReadString('\n')
+			if err != nil && err != io.EOF {
+				return nil, rtErr("AhannaError", line, "Input eka kiyawanna ba: %v", err)
+			}
+			if err == io.EOF && answer == "" {
+				return nil, rtErr("AhannaError", line, "Uththarayak labune naha. Program ekata input ekak denna.")
+			}
+			return strings.TrimRight(answer, "\r\n"), nil
 		}},
 		// dhiga: length
 		"dhiga": {"dhiga", func(in *Interp, line int, args []Value) (Value, error) {

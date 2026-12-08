@@ -44,7 +44,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Recipe file eka hoyaganna ba:", err)
 		os.Exit(1)
 	}
-	if err := lang.Run(string(src), os.Stdout); err != nil {
+	if err := lang.RunWithIO(string(src), os.Stdin, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

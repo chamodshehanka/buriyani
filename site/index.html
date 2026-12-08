@@ -419,7 +419,7 @@ const KW = [
   ["[1, 2] / {\"k\": v}","Pingana (plate) / menu","list / map"],
   ["// comment","Notes for the cook","// comment"]
 ];
-const BI = [["dhiga(x)","length"],["ekathu(list, x)","append"],["wargaya(x)","type name"],["wachana(x)","to string"],["ganan(x)","to number"],["yathuru(menu)","map keys"],["bill(n)","adds the 10% service charge, as always"],["wattalappan()","dessert (easter egg)"]];
+const BI = [["ahanna([prompt])","interactive input (CLI only)"],["dhiga(x)","length"],["ekathu(list, x)","append"],["wargaya(x)","type name"],["wachana(x)","to string"],["ganan(x)","to number"],["yathuru(menu)","map keys"],["bill(n)","adds the 10% service charge, as always"],["wattalappan()","dessert (easter egg)"]];
 const ERR = [
   ["BathPichchilaError","The rice got burnt: a syntax error, like a missing } or quote."],
   ["IngredientMissingError","You used a name that was never declared with bath."],
@@ -431,7 +431,7 @@ const ERR = [
 const TIPS = ["Read the line number first. The chef always says where it burnt.","Every { needs a }. Like every buriyani needs a raita.","Declare with bath before you use it. You can't eat rice you didn't cook.","Even C++ programmers get errors. They just get longer ones."];
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEYS = new Set(["buriyani_start","buriyani_finish","bath","nam","nathnam","badagini_nam","hama","bada_piruna","thawa_ekak","recipe","serve","ow","naha","his_pingana"]);
-const BUILT = new Set(["kanna","dhiga","ekathu","wargaya","wachana","ganan","yathuru","bill","wattalappan"]);
+const BUILT = new Set(["kanna","ahanna","dhiga","ekathu","wargaya","wachana","ganan","yathuru","bill","wattalappan"]);
 const hi = src => src.replace(/(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|([^\/"\w]+|.)/g, (m, c, s, n, w) => {
   if (c) return `<span class="c">${esc(c)}</span>`;
   if (s) return `<span class="s">${esc(s)}</span>`;
@@ -498,6 +498,7 @@ const QS = [
   ["Is Buriyani a real programming language?","Yes and no. The lexer, parser and interpreter are real and written in Go. The keywords are the joke."],
   ["Is Buriyani entry level?","Every language is entry level on your first day. What you build with it decides the level."],
   ["Can I write Buriyani on paper?","You can write it. Running it needs a computer, the same as every other language."],
+  ["Can I use ahanna() in the browser playground?","Not yet. ahanna() reads interactive input from the terminal, so it is currently CLI-only. Run it with buriyani run your-file.bry."],
   ["Chicken or mutton?","Both are valid. Egg compiles too. Vegetable buriyani is planned for v0.4."],
   ["Is it production ready?","Only for production of lunch."],
   ["Can interns ship Buriyani code straight to production?","No. Every pot gets tasted by a senior chef before it leaves the kitchen. Same rule in every language: interns write code, senior engineers review it, then it ships. If unreviewed code burns in production, the process failed, not the intern."],

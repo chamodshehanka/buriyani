@@ -77,3 +77,62 @@ func TestErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestAhannaReadsInteractiveInput(t *testing.T) {
+	src := `buriyani_start
+  bath name = ahanna("Nama mokakda? ")
+  bath age = ganan(ahanna("Wayasa keeyada? "))
+  kanna("Ayubowan", name + "!")
+  kanna("Next year:", age + 1)
+buriyani_finish`
+
+	var out strings.Builder
+	err := RunWithIO(src, strings.NewReader("Bdy\n24\n"), &out)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	want := "Nama mokakda? Wayasa keeyada? Ayubowan Bdy!\nNext year: 25\n"
+	if got := out.String(); got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+}
+
+func TestAhannaPreservesSpacesAndAcceptsFinalLine(t *testing.T) {
+	var out strings.Builder
+	err := RunWithIO(`buriyani_start kanna("[" + ahanna() + "]") buriyani_finish`, strings.NewReader("  kottu  "), &out)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if got, want := out.String(), "[  kottu  ]\n"; got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+}
+
+func TestAhannaErrors(t *testing.T) {
+	cases := []struct {
+		name  string
+		src   string
+		input *strings.Reader
+		kind  string
+	}{
+		{"without input stream", `buriyani_start ahanna("Name? ") buriyani_finish`, nil, "AhannaError"},
+		{"end of input", `buriyani_start ahanna() buriyani_finish`, strings.NewReader(""), "AhannaError"},
+		{"too many arguments", `buriyani_start ahanna("Name?", "Age?") buriyani_finish`, strings.NewReader("Bdy\n"), "RecipeError"},
+		{"non-string prompt", `buriyani_start ahanna(123) buriyani_finish`, strings.NewReader("Bdy\n"), "KukulBathMixError"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var out strings.Builder
+			var err error
+			if tc.input == nil {
+				err = Run(tc.src, &out)
+			} else {
+				err = RunWithIO(tc.src, tc.input, &out)
+			}
+			if err == nil || !strings.HasPrefix(err.Error(), tc.kind) {
+				t.Fatalf("expected %s, got %v", tc.kind, err)
+			}
+		})
+	}
+}

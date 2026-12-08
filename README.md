@@ -42,6 +42,7 @@ Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 | `buriyani_start` / `buriyani_finish` | program start / end |
 | `bath x = 5` | declare variable |
 | `kanna(...)` | print |
+| `ahanna(...)` | input |
 | `nam` / `nathnam` | if / else |
 | `badagini_nam (c) {}` | while |
 | `hama (x : list) {}` | for each (lists, map keys, strings, or 0..n-1) |
@@ -49,7 +50,8 @@ Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 | `recipe f(a) { serve a }` | function / return |
 | `ow` / `naha` / `his_pingana` | true / false / null |
 
-Built-ins: `dhiga`, `ekathu`, `wargaya`, `wachana`, `ganan`, `yathuru`.
+Built-ins: `ahanna`, `dhiga`, `ekathu`, `wargaya`, `wachana`, `ganan`, `yathuru`.
+
 
 ## Contributing
 
