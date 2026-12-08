@@ -11,4 +11,13 @@ buriyani_start
   } nathnam {
     kanna("Ehenam tea ekak bonna!")
   }
+
+  // ahanna() gives his_pingana when the input runs out.
+  bath extra = 0
+  badagini_nam (ow) {
+    bath item = ahanna("Thawa monawa hari? ")
+    nam (item == his_pingana || item == "") { bada_piruna }
+    extra = extra + 1
+  }
+  kanna("Extra items:", extra)
 buriyani_finish

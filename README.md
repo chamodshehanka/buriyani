@@ -18,6 +18,12 @@ Playground: https://chamodshehanka.github.io/buriyani/
     go install github.com/chamodshehanka/buriyani/cmd/buriyani@latest
     buriyani run examples/hello.bry
 
+`ahanna()` reads its answers from standard input, so you can answer live or pipe them in:
+
+    printf 'Bdy\n24\now\n' | buriyani run examples/ahanna.bry
+
+The CLI has no step limit. Add `--max-steps N` to stop runaway loops with a `PotOverflowError` (the playground uses 5,000,000).
+
 ## Develop
 
     make test    # run the tests
@@ -30,7 +36,7 @@ Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 
 - `lang/`        lexer, parser (Pratt), tree-walking evaluator, built-ins, tests
 - `cmd/buriyani` CLI
-- `wasm/`        browser entry, exposes `window.buriyaniRun(src)`
+- `wasm/`        browser entry, exposes `window.buriyaniRun(src, input)`
 - `examples/`    sample `.bry` programs
 - `site/`        landing page and playground (GitHub Pages)
 - `.github/`     CI: test, build WebAssembly, deploy Pages
@@ -42,7 +48,7 @@ Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 | `buriyani_start` / `buriyani_finish` | program start / end |
 | `bath x = 5` | declare variable |
 | `kanna(...)` | print |
-| `ahanna(...)` | input |
+| `ahanna("Nama? ")` | read a line of input (the prompt is optional); `his_pingana` once input runs out |
 | `nam` / `nathnam` | if / else |
 | `badagini_nam (c) {}` | while |
 | `hama (x : list) {}` | for each (lists, map keys, strings, or 0..n-1) |
@@ -52,6 +58,7 @@ Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 
 Built-ins: `ahanna`, `dhiga`, `ekathu`, `wargaya`, `wachana`, `ganan`, `yathuru`.
 
+In the playground, type the answers for `ahanna()` in the Input box, one per line.
 
 ## Contributing
 
