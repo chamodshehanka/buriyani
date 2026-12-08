@@ -1,0 +1,10 @@
+buriyani_start
+  bath pantry = ["rice", "chicken"]
+  bath extras = ["egg", "lunu", "miris"]
+
+  bath plate = kottu(pantry, extras, "pol sambol")
+
+  kanna("Ada menu eka:", plate)
+  kanna("Ingredients ganana:", dhiga(plate))
+  kanna("Original pantry:", pantry)
+buriyani_finish

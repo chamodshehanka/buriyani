@@ -77,3 +77,52 @@ func TestErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestKottu(t *testing.T) {
+	pantry := &List{Items: []Value{"rice", "chicken"}}
+	extras := &List{Items: []Value{"egg", "lunu", "miris"}}
+
+	got, err := builtins["kottu"].Fn(&Interp{}, 1, []Value{pantry, extras, "pol sambol"})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	plate, ok := got.(*List)
+	if !ok {
+		t.Fatalf("expected a list, got %T", got)
+	}
+	if len(plate.Items) != 6 {
+		t.Fatalf("expected 6 ingredients, got %d", len(plate.Items))
+	}
+
+	want := map[string]int{
+		"rice": 1, "chicken": 1, "egg": 1,
+		"lunu": 1, "miris": 1, "pol sambol": 1,
+	}
+	for _, item := range plate.Items {
+		name, ok := item.(string)
+		if !ok {
+			t.Fatalf("expected string ingredient, got %T", item)
+		}
+		want[name]--
+	}
+	for name, count := range want {
+		if count != 0 {
+			t.Errorf("ingredient %q appeared %d times; want exactly once", name, 1-count)
+		}
+	}
+
+	if len(pantry.Items) != 2 || pantry.Items[0] != "rice" || pantry.Items[1] != "chicken" {
+		t.Errorf("kottu changed the original pantry: %v", pantry.Items)
+	}
+	if len(extras.Items) != 3 || extras.Items[0] != "egg" || extras.Items[1] != "lunu" || extras.Items[2] != "miris" {
+		t.Errorf("kottu changed the original extras: %v", extras.Items)
+	}
+}
+
+func TestKottuNeedsIngredients(t *testing.T) {
+	_, err := builtins["kottu"].Fn(&Interp{}, 7, nil)
+	if err == nil || !strings.HasPrefix(err.Error(), "RecipeError") {
+		t.Fatalf("expected RecipeError for empty kottu, got %v", err)
+	}
+}

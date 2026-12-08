@@ -49,7 +49,7 @@ Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 | `recipe f(a) { serve a }` | function / return |
 | `ow` / `naha` / `his_pingana` | true / false / null |
 
-Built-ins: `dhiga`, `ekathu`, `wargaya`, `wachana`, `ganan`, `yathuru`.
+Built-ins: `dhiga`, `ekathu`, `kottu`, `wargaya`, `wachana`, `ganan`, `yathuru`.
 
 ## Contributing
 

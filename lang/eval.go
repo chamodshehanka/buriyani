@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"math/rand"
 	"sort"
 	"strconv"
 	"strings"
@@ -666,6 +667,27 @@ func init() {
 			}
 			l.Items = append(l.Items, args[1])
 			return l, nil
+		}},
+		// kottu: combines ingredients and gives them a good random mix.
+		"kottu": {"kottu", func(in *Interp, line int, args []Value) (Value, error) {
+			if len(args) == 0 {
+				return nil, rtErr("RecipeError", line, "'kottu' hadanna ingredients tikak denna ona.")
+			}
+
+			items := make([]Value, 0, len(args))
+			for _, ingredient := range args {
+				if plate, ok := ingredient.(*List); ok {
+					items = append(items, plate.Items...)
+				} else {
+					items = append(items, ingredient)
+				}
+			}
+
+			rand.Shuffle(len(items), func(i, j int) {
+				items[i], items[j] = items[j], items[i]
+			})
+
+			return &List{Items: items}, nil
 		}},
 		// wargaya: type name
 		"wargaya": {"wargaya", func(in *Interp, line int, args []Value) (Value, error) {
