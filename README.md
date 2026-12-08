@@ -51,6 +51,10 @@ Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 
 Built-ins: `dhiga`, `ekathu`, `wargaya`, `wachana`, `ganan`, `yathuru`.
 
+## Contributing
+
+Feature ideas and contributions are welcome! [Open an issue](https://github.com/chamodshehanka/buriyani/issues/new) to suggest a feature or report a bug, or read [CONTRIBUTING.md](CONTRIBUTING.md) to send a pull request.
+
 ## License
 
-MIT
+MIT. Made by [Chamod Shehanka](https://chamodshehanka.com).
