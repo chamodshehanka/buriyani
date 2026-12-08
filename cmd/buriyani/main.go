@@ -15,11 +15,23 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"runtime/debug"
 
 	"github.com/chamodshehanka/buriyani/lang"
 )
 
-const version = "0.1.0-draft"
+// version is set at release time with -ldflags "-X main.version=v1.2.3".
+// For go install ...@v1.2.3 it falls back to the module version.
+var version = "dev"
+
+func init() {
+	if version != "dev" {
+		return
+	}
+	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+		version = bi.Main.Version
+	}
+}
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "Buriyani "+version+": a high-level language, slow cooked in Go.")
