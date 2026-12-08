@@ -26,6 +26,8 @@ Playground: https://chamodshehanka.github.io/buriyani/
 
 Pushing to `main` runs the tests and deploys `site/` to GitHub Pages.
 
+To release, push a tag: `git tag v0.2.0 && git push origin v0.2.0`. GitHub Actions tests it, builds the CLI for Linux, macOS and Windows, and publishes a GitHub release with the binaries and generated notes.
+
 ## Layout
 
 - `lang/`        lexer, parser (Pratt), tree-walking evaluator, built-ins, tests
