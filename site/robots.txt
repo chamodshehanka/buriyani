@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chamodshehanka.github.io/buriyani/sitemap.xml

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Source for site/og.png, the social preview image (1200x630). Rebuild with `make og`. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Hind:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:#f4a50b;color:#2a1208;font:28px/1.4 Hind,sans-serif;display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:center;padding:0 72px;box-sizing:border-box}
+.brand{display:flex;align-items:center;gap:16px;font:800 44px "Baloo 2",sans-serif}
+.brand img{width:68px;height:68px;padding:10px;background:#2e1407;border-radius:20px}
+.brand small{font-size:26px;opacity:.6}
+h1{font:800 62px/1.02 "Baloo 2",sans-serif;margin:22px 0 18px;letter-spacing:-.5px}
+p{margin:0;font-weight:600;color:#5a2e14}
+pre{margin:0;background:#2e1407;color:#fbeedd;border-radius:24px;padding:34px 34px;font:600 24px/1.6 "JetBrains Mono",monospace;box-shadow:0 30px 60px -24px #2a1208aa}
+.k{color:#f4a50b}.s{color:#9fe0a0}.c{color:#c9a98e;font-weight:400}
+.out{display:block;margin-top:18px;padding-top:16px;border-top:1px solid #ffffff22;color:#ffcf6e}
+</style>
+</head>
+<body>
+<div>
+  <div class="brand"><img src="../site/logo.svg" alt="">buriyani<small>.bry</small></div>
+  <h1>A high-level language, slow cooked in Go.</h1>
+  <p>Parody language, real interpreter. Run it in your browser.</p>
+</div>
+<pre><span class="k">buriyani_start</span>
+  <span class="k">kanna</span>(<span class="s">"Ayubowan, Buriyani!"</span>)
+<span class="k">buriyani_finish</span><span class="out"><span class="c">$</span> Ayubowan, Buriyani!</span></pre>
+</body>
+</html>
