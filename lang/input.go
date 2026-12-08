@@ -20,6 +20,7 @@ type lineReader struct {
 	br      io.ByteReader
 	started bool
 	one     [1]byte
+	pending error // error that arrived together with the last byte
 }
 
 func newLineReader(r io.Reader) *lineReader {
@@ -38,9 +39,15 @@ func (l *lineReader) readByte() (c byte, err error) {
 	if l.br != nil {
 		return l.br.ReadByte()
 	}
+	if err := l.pending; err != nil {
+		l.pending = nil
+		return 0, err
+	}
 	for range 100 {
 		n, err := l.r.Read(l.one[:])
 		if n == 1 {
+			// Use the byte now and report the error on the next read.
+			l.pending = err
 			return l.one[0], nil
 		}
 		if err != nil {

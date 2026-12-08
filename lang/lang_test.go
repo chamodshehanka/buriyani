@@ -2,6 +2,7 @@ package lang
 
 import (
 	"bufio"
+	"errors"
 	"io"
 	"strings"
 	"testing"
@@ -294,5 +295,42 @@ func TestMisplacedControlFlow(t *testing.T) {
 	}
 	if got, err := run(t, `buriyani_start recipe f() { hama (i : 5) { nam (i == 2) { serve i } } } kanna(f()) buriyani_finish`); err != nil || got != "2\n" {
 		t.Fatalf("serve inside a loop in a recipe: got %q, %v", got, err)
+	}
+}
+
+// byteThenErr returns its data one byte at a time, with err alongside the last byte.
+type byteThenErr struct {
+	data string
+	err  error
+}
+
+func (b *byteThenErr) Read(p []byte) (int, error) {
+	if b.data == "" {
+		return 0, io.EOF
+	}
+	p[0], b.data = b.data[0], b.data[1:]
+	if b.data == "" {
+		return 1, b.err
+	}
+	return 1, nil
+}
+
+func TestAhannaKeepsErrorReturnedWithByte(t *testing.T) {
+	src := `buriyani_start kanna(ahanna()) buriyani_finish`
+	var out strings.Builder
+	err := RunWithIO(src, &byteThenErr{"x", errors.New("disk on fire")}, &out)
+	if err == nil || !strings.Contains(err.Error(), "disk on fire") {
+		t.Fatalf("want the read error, got %v (output %q)", err, out.String())
+	}
+	out.Reset()
+	if err := RunWithIO(src, &byteThenErr{"xy", io.EOF}, &out); err != nil || out.String() != "xy\n" {
+		t.Fatalf("final byte with EOF: got %q, %v", out.String(), err)
+	}
+}
+
+func TestFractionalRangeTruncates(t *testing.T) {
+	got, err := run(t, `buriyani_start bath n = 0; hama (i : 2.5) { n = n + 1 } hama (i : 0.5) { n = n + 10 } hama (i : -1) { n = n + 100 } kanna(n) buriyani_finish`)
+	if err != nil || got != "2\n" {
+		t.Fatalf("got %q, %v", got, err)
 	}
 }

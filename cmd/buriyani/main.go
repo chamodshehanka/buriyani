@@ -13,9 +13,9 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"runtime/debug"
 	"strconv"
 	"strings"
-	"runtime/debug"
 
 	"github.com/chamodshehanka/buriyani/lang"
 )

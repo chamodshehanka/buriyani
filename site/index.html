@@ -478,10 +478,10 @@ function paint() {
   gut.textContent = Array.from({length: n}, (_, i) => i + 1).join("\n");
 }
 function sync() { hl.scrollTop = src.scrollTop; hl.scrollLeft = src.scrollLeft; gut.style.transform = `translateY(${-src.scrollTop}px)`; }
-function load(name) {
+function load(name, save = true) {
   current = name; src.value = EX[name]; stdin.value = INPUT[name] || ""; paint(); sync();
   for (const b of $("chips").children) b.setAttribute("aria-pressed", b.dataset.ex === name);
-  try { localStorage.setItem("bry-ex", name); localStorage.removeItem("bry-draft"); localStorage.setItem("bry-input", stdin.value); } catch (e) {}
+  if (save) try { localStorage.setItem("bry-ex", name); localStorage.removeItem("bry-draft"); localStorage.setItem("bry-input", stdin.value); } catch (e) {}
 }
 $("chips").innerHTML = Object.keys(EX).map(k => `<button type="button" class="chip" data-ex="${k}" aria-pressed="false">${k}</button>`).join("");
 $("chips").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) load(b.dataset.ex); });
@@ -552,7 +552,7 @@ buriyani_finish`);
 
 let saved = null, savedEx = null, savedIn = null;
 try { saved = localStorage.getItem("bry-draft"); savedEx = localStorage.getItem("bry-ex"); savedIn = localStorage.getItem("bry-input"); } catch (e) {}
-load(EX[savedEx] ? savedEx : "Hello");
+load(EX[savedEx] ? savedEx : "Hello", false);
 if (saved) { src.value = saved; paint(); }
 if (savedIn !== null) stdin.value = savedIn;
 

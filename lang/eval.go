@@ -335,7 +335,8 @@ func (in *Interp) exec(n Node, env *Env) (ctrl, Value, error) {
 			}
 		case float64:
 			// Counted lazily, so a huge number cannot allocate a huge slice first.
-			count = x
+			// Fractional counts truncate, so 2.5 runs twice.
+			count = math.Trunc(x)
 		default:
 			return ctrlNone, nil, rtErr("KukulBathMixError", s.Line, "'hama' walata pingana, menu, wachana hari ganan witharai. Labune %s.", TypeName(it))
 		}
