@@ -521,4 +521,10 @@ languagePicker.addEventListener("click", () => {
     // Keep the selection even if the browser won't save it.
   }
 });
+// Only advertise localization once the translation script has finished setup.
+window.buriyaniI18n = {
+  setMessage,
+  tipKeys: Object.keys(T.en.tips),
+  loadingKeys: Object.keys(T.en.loading)
+};
 languagePicker.hidden = false;

@@ -663,7 +663,30 @@ buriyani_finish`,
 buriyani_finish`
 };
 const INPUT = {Ahanna: "Bdy\n24\nkottu\nbuth\nplain tea"};
-const tipKeys = Object.keys(T.en.tips);
+// Keep the playground usable if translations.js is missing or fails to initialize.
+const { setMessage, tipKeys, loadingKeys } = window.buriyaniI18n ?? {
+  tipKeys: ["line"],
+  loadingKeys: ["progress"],
+  setMessage(el, key, value) {
+    const labels = {
+      "playground.copy": "Copy",
+      "playground.copied": "Copied",
+      "playground.copyManually": "Select and copy",
+      "playground.ready": "Ready. Bath lesthi.",
+      "playground.loadFailed": "Could not load",
+      "playground.missingScript": "wasm_exec.js did not load",
+      "playground.downloadFailed": `Could not download buriyani.wasm (HTTP ${value})`,
+      "playground.startFailed": "The interpreter did not start.",
+      "playground.noOutput": "(no output)",
+      "playground.served": `Served hot in ${value} ms`,
+      "playground.burnt": `Burnt in ${value} ms`,
+      "playground.chef": "Chef's tip:",
+      "tips.line": "Read the line number first. The chef always says where it burnt.",
+      "loading.progress": `Loading… ${value} MB`
+    };
+    el.textContent = el.dataset.ex ?? labels[key];
+  }
+};
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEYS = new Set(["buriyani_start","buriyani_finish","bath","nam","nathnam","badagini_nam","hama","bada_piruna","thawa_ekak","recipe","serve","ow","naha","his_pingana"]);
 const BUILT = new Set(["kanna","ahanna","dhiga","ekathu","wargaya","wachana","ganan","yathuru","bill","wattalappan"]);
@@ -779,7 +802,6 @@ load(Object.hasOwn(EX, savedEx) ? savedEx : "Hello", false);
 if (saved !== null) { src.value = saved; paint(); }
 if (savedIn !== null) stdin.value = savedIn;
 
-const loadingKeys = Object.keys(T.en.loading);
 function loadError(detail) {
   setMessage(stat, "playground.loadFailed");
   out.replaceChildren(errorSpan("LoadError", ": ", detail));
