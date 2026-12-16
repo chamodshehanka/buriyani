@@ -41,7 +41,7 @@
 /* VOICE: playful, confident developer tool; a joke that actually runs.
    IDEA: a sealed dum pot of biryani, cooked in layers, each layer an abstraction.
    PICTURE: the live playground first; later the layered pot that shows how it runs.
-   COLOUR and TYPE: saffron field, clay-pot brown, chili red accent; Baloo 2 display, Hind body, JetBrains Mono code.
+   COLOUR and TYPE: saffron field, clay-pot brown, chili red accent; Baloo 2 display, Hind body, Noto Sans Sinhala, JetBrains Mono code.
    LAYOUT: nav, modest title over a wide playground, then menu, errors, proof, layers, install, footer. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#160b05);--ink:light-dark(#2a1208,#fbeedd);--mut:light-dark(#76563f,#c9a98e);--line:light-dark(#efdfcc,#3a2213);--saf:light-dark(#f4a50b,#3b1a09);--saf-ink:light-dark(#2a1208,#ffcf6e);--clay:light-dark(#2e1407,#0f0703);--chili:light-dark(#c81e1e,#ff6b5b);--soft:light-dark(#fff6e3,#24130a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -59,26 +59,44 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-/* Keep the Latin faces first in mixed text. Leave extra room for Sinhala vowel signs. */
-:root{--sinhala:"Noto Sans Sinhala","Nirmala UI","Sinhala Sangam MN",system-ui,sans-serif}
-body:lang(si){font:400 16px/1.8 Hind,var(--sinhala)}
-nav .links a:lang(si){flex:none;font:500 14px/1.7 Hind,var(--sinhala);padding-block:10px;white-space:nowrap}
-.language span:lang(si){font:600 14px/1.8 var(--sinhala)}
-button[data-i18n]:lang(si){font:600 14px/1.6 Hind,var(--sinhala);padding-block:6px;max-width:100%}
-.hero h1:lang(si){font-size:clamp(42px,4vw,48px);max-width:16em;line-height:1.45}
-h2:lang(si){font-size:clamp(32px,3vw,36px);line-height:1.45}
-:is(h1,h2,h3,.ly b,.layers blockquote,.road b,.contrib .cards b,footer p b):lang(si){
-  font-family:"Baloo 2",var(--sinhala);font-weight:700;overflow-wrap:anywhere
+/* applyTranslations marks each message with its actual language. Target that
+   attribute directly so English fallbacks keep their original typography. */
+:root{
+  --sinhala:"Noto Sans Sinhala","Nirmala UI","Sinhala Sangam MN",system-ui,sans-serif;
+  --si-text:Hind,var(--sinhala);
+  --si-display:"Baloo 2",var(--sinhala)
 }
-:is(h3,.ly b,.layers blockquote,.road b,.contrib .cards b,footer p b):lang(si){line-height:1.6}
-:is(.pill,.menu th,.cmp h3 small,.ly i,.faq summary,#out .dim):lang(si){
-  font-family:Hind,var(--sinhala);line-height:1.8
+[data-i18n][lang=si]{
+  font-family:var(--si-text);
+  line-height:1.8;
+  overflow-wrap:anywhere
 }
-#stdin:lang(si)::placeholder{font-family:Hind,var(--sinhala);line-height:1.8}
+:is(.hero p,.lead,.ticks span,.el span,.faq p,footer p>span)[lang=si]{
+  font-size:1rem;
+  font-weight:400;
+  text-wrap:pretty
+}
+:is(h1,h2)[data-i18n][lang=si]{
+  font-family:var(--si-display);
+  font-weight:700;
+  line-height:1.45
+}
+.hero h1[lang=si]{font-size:clamp(2.625rem,4vw,3rem);max-width:16em}
+h2[lang=si]{font-size:clamp(2rem,3vw,2.25rem)}
+:is(h3,.ly b,.layers blockquote,.road b,.contrib .cards b,footer p b)[lang=si]{
+  font-family:var(--si-display);
+  font-weight:700;
+  line-height:1.6
+}
+nav .links a[lang=si]{flex:none;max-width:100%;font:500 .875rem/1.7 var(--si-text);padding-block:10px}
+.language span[lang=si]{font:600 .875rem/1.8 var(--sinhala)}
+button[data-i18n][lang=si]{font:600 .875rem/1.6 var(--si-text);padding-block:6px;max-width:100%}
+/* Keep the textarea's row height stable when the placeholder disappears. */
+#stdin:lang(si)::placeholder{font-family:var(--si-text);line-height:1.8}
 .oh:lang(si){flex-wrap:wrap}
 @media(max-width:480px){
-  .hero h1:lang(si){font-size:clamp(30px,8.75vw,42px)}
-  h2:lang(si){font-size:clamp(25px,7vw,32px)}
+  .hero h1[lang=si]{font-size:clamp(1.875rem,8.75vw,2.625rem)}
+  h2[lang=si]{font-size:clamp(1.5625rem,7vw,2rem)}
 }
 </style>
 </head>
@@ -226,9 +244,17 @@ html[lang=si] .language svg{left:calc(100% - 28px)}
 .menu td:first-child code{color:var(--chili);font-weight:600;white-space:nowrap}
 .menu td:nth-child(3){color:var(--mut)}
 .bi{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
-.bi span{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
+.bi>span{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
 .bi code{color:var(--chili);font-weight:600}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.menu td:first-child code{white-space:normal}}
+@media(max-width:600px){
+  .stack{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:grid;grid-template-columns:min(38%,9rem) minmax(0,1fr);gap:8px;border:0;padding:4px 0}
+  .stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}
+  .stack:lang(si) td::before{font-family:var(--si-text);line-height:1.8}
+  .menu td:first-child code{white-space:normal}
+}
 </style>
 <section class="band menu" id="menu">
 <div class="wrap">
@@ -236,10 +262,35 @@ html[lang=si] .language svg{left:calc(100% - 28px)}
   <p class="lead" data-i18n="syntax.intro">Every keyword, with what it means and what you would write in other languages.</p>
   <table class="stack">
     <thead><tr><th>Buriyani</th><th data-i18n="syntax.meaning">Meaning</th><th data-i18n="syntax.otherLanguages">Other languages</th></tr></thead>
-    <tbody id="kw"></tbody>
+    <tbody id="kw">
+      <tr><td><code>buriyani_start … buriyani_finish</code></td><td data-i18n="syntax.program">Open and seal the pot</td><td data-i18n="syntax.programBounds">program start / end</td></tr>
+      <tr><td><code>bath x = 5</code></td><td data-i18n="syntax.bath">Rice: declare a variable</td><td><code>let x = 5</code></td></tr>
+      <tr><td><code>x = x + 1</code></td><td data-i18n="syntax.assign">Change a value</td><td><code>x = x + 1</code></td></tr>
+      <tr><td><code>kanna(a, b)</code></td><td data-i18n="syntax.kanna">Eat: print to output</td><td><code>print(a, b)</code></td></tr>
+      <tr><td><code>bath x = ahanna("Nama? ")</code></td><td data-i18n="syntax.ahanna">Ask: read a line of input</td><td><code>x = input("Nama? ")</code></td></tr>
+      <tr><td><code>nam (c) { } nathnam { }</code></td><td data-i18n="syntax.nam">If / otherwise</td><td><code>if / else</code></td></tr>
+      <tr><td><code>nathnam nam (c) { }</code></td><td data-i18n="syntax.elseIf">Otherwise if</td><td><code>else if</code></td></tr>
+      <tr><td><code>badagini_nam (c) { }</code></td><td data-i18n="syntax.badagini_nam">While hungry: loop</td><td><code>while (c)</code></td></tr>
+      <tr><td><code>hama (x : list) { }</code></td><td data-i18n="syntax.hama">For every item</td><td><code>for x in list</code></td></tr>
+      <tr><td><code>bada_piruna / thawa_ekak</code></td><td data-i18n="syntax.loopControl">Stomach full / one more</td><td><code>break / continue</code></td></tr>
+      <tr><td><code>recipe f(a) { serve a }</code></td><td data-i18n="syntax.recipe">A recipe that serves a value</td><td><code>function / return</code></td></tr>
+      <tr><td><code>ow / naha / his_pingana</code></td><td data-i18n="syntax.literals">Yes / no / empty plate</td><td><code>true / false / null</code></td></tr>
+      <tr><td><code>[1, 2] / {"k": v}</code></td><td data-i18n="syntax.collections">Pingana (plate) / menu</td><td><code>list / map</code></td></tr>
+      <tr><td><code>// comment</code></td><td data-i18n="syntax.comment">Notes for the cook</td><td><code>// comment</code></td></tr>
+    </tbody>
   </table>
   <h3 style="font-size:24px;margin-top:36px" data-i18n="builtins.title">Built-in recipes</h3>
-  <div class="bi" id="bi"></div>
+  <div class="bi" id="bi">
+    <span><code>ahanna(prompt)</code> <span data-i18n="builtins.ahanna">reads one line of input; the prompt is optional</span></span>
+    <span><code>dhiga(x)</code> <span data-i18n="builtins.dhiga">length</span></span>
+    <span><code>ekathu(list, x)</code> <span data-i18n="builtins.ekathu">append</span></span>
+    <span><code>wargaya(x)</code> <span data-i18n="builtins.wargaya">type name</span></span>
+    <span><code>wachana(x)</code> <span data-i18n="builtins.wachana">to string</span></span>
+    <span><code>ganan(x)</code> <span data-i18n="builtins.ganan">to number</span></span>
+    <span><code>yathuru(menu)</code> <span data-i18n="builtins.yathuru">map keys</span></span>
+    <span><code>bill(n)</code> <span data-i18n="builtins.bill">adds the 10% service charge, as always</span></span>
+    <span><code>wattalappan()</code> <span data-i18n="builtins.wattalappan">dessert (easter egg)</span></span>
+  </div>
 </div>
 </section>
 
@@ -254,7 +305,16 @@ html[lang=si] .language svg{left:calc(100% - 28px)}
 <div class="wrap">
   <h2 data-i18n="errors.title">Errors that tell you what got burnt</h2>
   <p class="lead" data-i18n="errors.intro">Every error names the line and explains the problem in Singlish.</p>
-  <div class="el" id="el"></div>
+  <div class="el" id="el">
+    <div><b>BathPichchilaError</b><span data-i18n="errors.BathPichchilaError">The rice got burnt: a syntax error, like a missing } or quote.</span></div>
+    <div><b>IngredientMissingError</b><span data-i18n="errors.IngredientMissingError">You used a name that was never declared with bath.</span></div>
+    <div><b>KukulBathMixError</b><span data-i18n="errors.KukulBathMixError">Type error: you tried to mix things that don't go together.</span></div>
+    <div><b>HisPinganaError</b><span data-i18n="errors.HisPinganaError">Empty plate: division by zero or an index past the end.</span></div>
+    <div><b>PotOverflowError</b><span data-i18n="errors.PotOverflowError">An endless loop or recursion with no base case.</span></div>
+    <div><b>RecipeError</b><span data-i18n="errors.RecipeError">A recipe got the wrong number of ingredients (arguments).</span></div>
+    <div><b>DoubleBathError</b><span data-i18n="errors.DoubleBathError">The same name was declared twice with bath in one block.</span></div>
+    <div><b>AhannaError</b><span data-i18n="errors.AhannaError">ahanna() could not get an answer: no input was given, or a line was over 1 MiB.</span></div>
+  </div>
 </div>
 </section>
 
@@ -359,7 +419,40 @@ int main() {
 <section class="band faq" id="faq">
 <div class="wrap">
   <h2 data-i18n="faq.title">Frequently asked at the counter</h2>
-  <div class="qs" id="qs"></div>
+  <div class="qs" id="qs">
+    <details>
+      <summary data-i18n="faq.realQuestion">Is Buriyani a real programming language?</summary>
+      <p data-i18n="faq.realAnswer">Yes and no. The lexer, parser and interpreter are real and written in Go. The keywords are the joke.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.beginnerQuestion">Is Buriyani entry level?</summary>
+      <p data-i18n="faq.beginnerAnswer">Every language is entry level on your first day. What you build with it decides the level.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.paperQuestion">Can I write Buriyani on paper?</summary>
+      <p data-i18n="faq.paperAnswer">You can write it. Running it needs a computer, the same as every other language.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.ahannaQuestion">How does ahanna() get answers in the playground?</summary>
+      <p data-i18n="faq.ahannaAnswer">Type them in the Input box, one per line, before you press Kanna. Each answer shows up after its question in the output. In the terminal, ahanna() asks you live or reads piped input. When the answers run out, it gives his_pingana.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.flavoursQuestion">Chicken or mutton?</summary>
+      <p data-i18n="faq.flavoursAnswer">Both are valid. Egg compiles too. Vegetable buriyani is planned for v0.4.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.productionQuestion">Is it production ready?</summary>
+      <p data-i18n="faq.productionAnswer">Only for production of lunch.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.internsQuestion">Can interns ship Buriyani code straight to production?</summary>
+      <p data-i18n="faq.internsAnswer">No. Every pot gets tasted by a senior chef before it leaves the kitchen. Same rule in every language: interns write code, senior engineers review it, then it ships. If unreviewed code burns in production, the process failed, not the intern.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.goQuestion">Why Go?</summary>
+      <p data-i18n="faq.goAnswer">Fast builds, a garbage collector, and it compiles to WebAssembly so the whole thing runs in your browser. Also, the chef likes Go.</p>
+    </details>
+  </div>
   <h3 style="font-size:26px;margin-top:40px" data-i18n="roadmap.title">Roadmap</h3>
   <div class="road" id="road"></div>
 </div>
@@ -508,33 +601,6 @@ buriyani_finish`,
 buriyani_finish`
 };
 const INPUT = {Ahanna: "Bdy\n24\nkottu\nbuth\nplain tea"};
-const KW = [
-  ["buriyani_start … buriyani_finish","Open and seal the pot","program start / end"],
-  ["bath x = 5","Rice: declare a variable","let x = 5"],
-  ["x = x + 1","Change a value","x = x + 1"],
-  ["kanna(a, b)","Eat: print to output","print(a, b)"],
-  ["bath x = ahanna(\"Nama? \")","Ask: read a line of input","x = input(\"Nama? \")"],
-  ["nam (c) { } nathnam { }","If / otherwise","if / else"],
-  ["nathnam nam (c) { }","Otherwise if","else if"],
-  ["badagini_nam (c) { }","While hungry: loop","while (c)"],
-  ["hama (x : list) { }","For every item","for x in list"],
-  ["bada_piruna / thawa_ekak","Stomach full / one more","break / continue"],
-  ["recipe f(a) { serve a }","A recipe that serves a value","function / return"],
-  ["ow / naha / his_pingana","Yes / no / empty plate","true / false / null"],
-  ["[1, 2] / {\"k\": v}","Pingana (plate) / menu","list / map"],
-  ["// comment","Notes for the cook","// comment"]
-];
-const BI = [["ahanna(prompt)","reads one line of input; the prompt is optional"],["dhiga(x)","length"],["ekathu(list, x)","append"],["wargaya(x)","type name"],["wachana(x)","to string"],["ganan(x)","to number"],["yathuru(menu)","map keys"],["bill(n)","adds the 10% service charge, as always"],["wattalappan()","dessert (easter egg)"]];
-const ERR = [
-  ["BathPichchilaError","The rice got burnt: a syntax error, like a missing } or quote."],
-  ["IngredientMissingError","You used a name that was never declared with bath."],
-  ["KukulBathMixError","Type error: you tried to mix things that don't go together."],
-  ["HisPinganaError","Empty plate: division by zero or an index past the end."],
-  ["PotOverflowError","An endless loop or recursion with no base case."],
-  ["RecipeError","A recipe got the wrong number of ingredients (arguments)."],
-  ["DoubleBathError","The same name was declared twice with bath in one block."],
-  ["AhannaError","ahanna() could not get an answer: no input was given, or a line was over 1 MiB."]
-];
 const TIPS = ["Read the line number first. The chef always says where it burnt.","Every { needs a }. Like every buriyani needs a raita.","Declare with bath before you use it. You can't eat rice you didn't cook.","Even C++ programmers get errors. They just get longer ones."];
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEYS = new Set(["buriyani_start","buriyani_finish","bath","nam","nathnam","badagini_nam","hama","bada_piruna","thawa_ekak","recipe","serve","ow","naha","his_pingana"]);
@@ -604,9 +670,6 @@ function run() {
 }
 runBtn.addEventListener("click", run);
 
-$("kw").innerHTML = KW.map(([a, b, c]) => `<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td><td><code>${esc(c)}</code></td></tr>`).join("");
-$("bi").innerHTML = BI.map(([a, b]) => `<span><code>${esc(a)}</code> ${esc(b)}</span>`).join("");
-$("el").innerHTML = ERR.map(([a, b]) => `<div><b>${a}</b><span>${esc(b)}</span></div>`).join("");
 const BENCH = [
   ["Raw speed", [["C++",100,"fast"],["Buriyani",3,"lunch pace"]], "C++ wins. We are not even close. Respect."],
   ["Aroma", [["C++",0,"none"],["Buriyani",100,"strong"]], "Measured from the next desk."],
@@ -614,17 +677,6 @@ const BENCH = [
   ["Runs on paper", [["C++",0,"no"],["Buriyani",0,"no"]], "A tie. Code needs a computer. Every language agrees."]
 ];
 $("rows").innerHTML = BENCH.map(([t, bars, cap]) => `<div><h3>${t}</h3>${bars.map(([n, v, l]) => `<div class="bar2"><span>${n}</span><div class="t"><i class="${n === "Buriyani" ? "bry" : ""}" style="width:${Math.max(v, 1)}%"></i></div><span>${l}</span></div>`).join("")}<p class="cap">${cap}</p></div>`).join("");
-const QS = [
-  ["Is Buriyani a real programming language?","Yes and no. The lexer, parser and interpreter are real and written in Go. The keywords are the joke."],
-  ["Is Buriyani entry level?","Every language is entry level on your first day. What you build with it decides the level."],
-  ["Can I write Buriyani on paper?","You can write it. Running it needs a computer, the same as every other language."],
-  ["How does ahanna() get answers in the playground?","Type them in the Input box, one per line, before you press Kanna. Each answer shows up after its question in the output. In the terminal, ahanna() asks you live or reads piped input. When the answers run out, it gives his_pingana."],
-  ["Chicken or mutton?","Both are valid. Egg compiles too. Vegetable buriyani is planned for v0.4."],
-  ["Is it production ready?","Only for production of lunch."],
-  ["Can interns ship Buriyani code straight to production?","No. Every pot gets tasted by a senior chef before it leaves the kitchen. Same rule in every language: interns write code, senior engineers review it, then it ships. If unreviewed code burns in production, the process failed, not the intern."],
-  ["Why Go?","Fast builds, a garbage collector, and it compiles to WebAssembly so the whole thing runs in your browser. Also, the chef likes Go."]
-];
-$("qs").innerHTML = QS.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 const ROAD = [
   ["v0.1 Chicken Dum","Now","Variables, recipes, plates, menus, errors."],
   ["v0.2 Mutton","Next","Modules. Takes longer to cook, as expected."],

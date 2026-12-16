@@ -40,14 +40,46 @@ const T = {
       title: "The menu",
       intro: "Every keyword, with what it means and what you would write in other languages.",
       meaning: "Meaning",
-      otherLanguages: "Other languages"
+      otherLanguages: "Other languages",
+      program: "Open and seal the pot",
+      programBounds: "program start / end",
+      bath: "Rice: declare a variable",
+      assign: "Change a value",
+      kanna: "Eat: print to output",
+      ahanna: "Ask: read a line of input",
+      nam: "If / otherwise",
+      elseIf: "Otherwise if",
+      badagini_nam: "While hungry: loop",
+      hama: "For every item",
+      loopControl: "Stomach full / one more",
+      recipe: "A recipe that serves a value",
+      literals: "Yes / no / empty plate",
+      collections: "Pingana (plate) / menu",
+      comment: "Notes for the cook"
     },
     builtins: {
-      title: "Built-in recipes"
+      title: "Built-in recipes",
+      ahanna: "reads one line of input; the prompt is optional",
+      dhiga: "length",
+      ekathu: "append",
+      wargaya: "type name",
+      wachana: "to string",
+      ganan: "to number",
+      yathuru: "map keys",
+      bill: "adds the 10% service charge, as always",
+      wattalappan: "dessert (easter egg)"
     },
     errors: {
       title: "Errors that tell you what got burnt",
-      intro: "Every error names the line and explains the problem in Singlish."
+      intro: "Every error names the line and explains the problem in Singlish.",
+      BathPichchilaError: "The rice got burnt: a syntax error, like a missing } or quote.",
+      IngredientMissingError: "You used a name that was never declared with bath.",
+      KukulBathMixError: "Type error: you tried to mix things that don't go together.",
+      HisPinganaError: "Empty plate: division by zero or an index past the end.",
+      PotOverflowError: "An endless loop or recursion with no base case.",
+      RecipeError: "A recipe got the wrong number of ingredients (arguments).",
+      DoubleBathError: "The same name was declared twice with bath in one block.",
+      AhannaError: "ahanna() could not get an answer: no input was given, or a line was over 1 MiB."
     },
     comparison: {
       title: "Is Buriyani high-level? Yes, by design.",
@@ -90,7 +122,23 @@ const T = {
       note: "These are jokes, not measurements. For real speed, use C++. For lunch, use buriyani."
     },
     faq: {
-      title: "Frequently asked at the counter"
+      title: "Frequently asked at the counter",
+      realQuestion: "Is Buriyani a real programming language?",
+      realAnswer: "Yes and no. The lexer, parser and interpreter are real and written in Go. The keywords are the joke.",
+      beginnerQuestion: "Is Buriyani entry level?",
+      beginnerAnswer: "Every language is entry level on your first day. What you build with it decides the level.",
+      paperQuestion: "Can I write Buriyani on paper?",
+      paperAnswer: "You can write it. Running it needs a computer, the same as every other language.",
+      ahannaQuestion: "How does ahanna() get answers in the playground?",
+      ahannaAnswer: "Type them in the Input box, one per line, before you press Kanna. Each answer shows up after its question in the output. In the terminal, ahanna() asks you live or reads piped input. When the answers run out, it gives his_pingana.",
+      flavoursQuestion: "Chicken or mutton?",
+      flavoursAnswer: "Both are valid. Egg compiles too. Vegetable buriyani is planned for v0.4.",
+      productionQuestion: "Is it production ready?",
+      productionAnswer: "Only for production of lunch.",
+      internsQuestion: "Can interns ship Buriyani code straight to production?",
+      internsAnswer: "No. Every pot gets tasted by a senior chef before it leaves the kitchen. Same rule in every language: interns write code, senior engineers review it, then it ships. If unreviewed code burns in production, the process failed, not the intern.",
+      goQuestion: "Why Go?",
+      goAnswer: "Fast builds, a garbage collector, and it compiles to WebAssembly so the whole thing runs in your browser. Also, the chef likes Go."
     },
     roadmap: {
       title: "Roadmap"
@@ -120,6 +168,7 @@ const T = {
   },
   // Untranslated keys fall back to the matching English entry.
   si: {
+    title: "Buriyani | Go වලින් හිමීට උයපු හයි ලෙවල් ලැන්ග්වේජ් එකක්",
     nav: {
       main: "ප්‍රධාන මෙනුව",
       language: "English වලට මාරු වෙමු",
@@ -131,21 +180,155 @@ const T = {
       install: "ඉන්ස්ටෝල්",
       contribute: "එකට උයමු"
     },
+    hero: {
+      badge: "විහිළුවට හැදුවට ඇත්තටම වැඩ!",
+      title: "Go වලින් හිමීට උයපු හයි ලෙවල් ලැන්ග්වේජ් එකක්.",
+      intro: "Buriyani වල වේරියබල්, රෙසිපි (functions), පිඟන් (lists), මෙනු (maps) ඔක්කොම තියෙනවා. කාලා ඉවර වුණාම පිඟන් හෝදන්න garbage collector කෙනෙකුත් ඉන්නවා! පහළින් කෝඩ් එක ලියලා ‘කන්න ▶’ ඔබන්න. ඔයාගේ බ්‍රවුසරේම රන් වෙනවා."
+    },
     playground: {
       examples: "උදාහරණ",
       editor: "Buriyani කෝඩ් ලියන තැන",
       copy: "කොපි කරන්න",
       copied: "ඔන්න කොපි වුණා!",
       copyManually: "තෝරලා කොපි කරන්න",
-      reset: "ආයෙ මුලට",
+      reset: "Reset කරන්න",
       run: "කන්න ▶",
-      input: "ahanna() ඇහුවොත්?",
+      input: "ahanna() එකට ඉන්පුට්",
       inputHint: "පේළියකට උත්තරයක්",
       inputPlaceholder: "උත්තර ටික මෙතන ලියන්න, පේළියකට එක ගානේ",
       output: "රිසල්ට් එක",
       warming: "ඔන්න හට්ටිය රත් වෙනවා…",
       runHint: "බඩගිනිද? ‘කන්න ▶’ ඔබන්න. Ctrl + Enter වුණත් හරි!",
       note: "Go වලින් ලියපු ඉන්ටර්ප්‍රිටර් එක WebAssembly වලට කම්පයිල් කරලා තියෙන නිසා උයන වැඩ ඔක්කොම වෙන්නේ ඔයාගේ බ්‍රවුසරේමයි. උදාහරණවල ගණන් නම් අපි හිතලා දාපු ඒවා. ඒ ගණන්වලට බුරියානි ඉල්ලන්න එපා!"
+    },
+    syntax: {
+      title: "අද මෙනුව",
+      intro: "එක එක කීවර්ඩ් එකෙන් මොකද වෙන්නේ? ඒ වැඩේම වෙන භාෂාවකින් ලියන්නේ කොහොමද? ඔන්න ඔක්කොම එක තැනක.",
+      meaning: "මොකද වෙන්නේ?",
+      otherLanguages: "වෙන භාෂාවල",
+      program: "හට්ටිය අරිමු, අන්තිමට වහමු",
+      programBounds: "ප්‍රෝග්‍රෑම් එකේ මුල / අග",
+      bath: "බත් බෙදමු! අලුත් වේරියබල් එකක් හදමු",
+      assign: "තියෙන අගය වෙනස් කරමු",
+      kanna: "කන්න ලෑස්තියි! රිසල්ට් එක ප්‍රින්ට් කරමු",
+      ahanna: "ප්‍රශ්නයක් අහලා උත්තරේ පේළියක් බැගින් කියවමු",
+      nam: "එහෙම නම් මේක කරමු, නැත්නම් අනිත් එක",
+      elseIf: "එහෙම නැත්නම් මේකත් බලමු",
+      badagini_nam: "බඩගිනි තියෙනකල් ආයෙ ආයෙ කරමු",
+      hama: "හැම එකකටම එක පාර ගානේ කරමු",
+      loopControl: "බඩ පිරුණා, ලූප් එක නවත්තමු / තව එකක්, ඊළඟ වටයට යමු",
+      recipe: "අගයක් බෙදලා දෙන රෙසිපියක් හදමු",
+      literals: "ඔව් / නෑ / හිස් පිඟාන",
+      collections: "පිඟානක් (ලිස්ට් එකක්) / මෙනුවක් (මැප් එකක්)",
+      comment: "කෝකියාට ලියලා තියෙන සටහන්"
+    },
+    builtins: {
+      title: "කලින්ම හදලා තියෙන රෙසිපි",
+      ahanna: "එක පේළියක් කියවනවා. ප්‍රශ්නයක් අහන්නම ඕනෙ නෑ",
+      dhiga: "දිග කීයද කියලා බලනවා",
+      ekathu: "ලිස්ට් එකේ අගට තව එකක් එකතු කරනවා",
+      wargaya: "ටයිප් එකේ නම කියනවා",
+      wachana: "ස්ට්‍රිං එකකට හරවනවා",
+      ganan: "සංඛ්‍යාවකට හරවනවා",
+      yathuru: "මැප් එකේ යතුරු ටික දෙනවා",
+      bill: "පුරුදු විදිහටම 10% සර්විස් චාජ් එකත් එකතු කරනවා",
+      wattalappan: "කාලා ඉවරද? මෙන්න හංගපු අතුරුපස!"
+    },
+    errors: {
+      title: "අඩිය ඇල්ලුවේ කොතැනද?",
+      intro: "හැම එරර් එකකම පේළි අංකයත් එක්ක වැරදුණේ මොකක්ද කියලා සිංග්ලිෂ්වලින්ම කියනවා.",
+      BathPichchilaError: "බත අඩිය ඇල්ලුවා! කෝඩ් එකේ සින්ටැක්ස් වැරැද්දක්. } හරි උද්ධෘත ලකුණක් හරි මඟ හැරුණද බලන්න.",
+      IngredientMissingError: "ඔය නමින් වේරියබල් එකක් තාම හදලා නෑ. මුලින්ම bath දාලා ඒක හදමු.",
+      KukulBathMixError: "ඔය දෙක එකට අනන්න බෑ! එකිනෙකට ගැළපෙන්නේ නැති ටයිප් දෙකක් මිශ්‍ර කරන්න හදලා.",
+      HisPinganaError: "පිඟාන හිස්! බින්දුවෙන් බෙදන්න හැදුවද? නැත්නම් ලිස්ට් එකේ අන්තිම තැනත් පහු කරලා අගයක් හෙව්වද?",
+      PotOverflowError: "හට්ටිය උතුරනවා! ලූප් එක නවතින්නේ නැද්ද? නැත්නම් රෙසිපියක් ඇතුළෙන් ඒකම දිගටම කෝල් කරනවද?",
+      RecipeError: "රෙසිපියට දාපු අඩුමකුඩුම ගාණ වැරදිලා! දුන්නු arguments වැඩිද අඩුද බලන්න.",
+      DoubleBathError: "එකම බ්ලොක් එකේ එකම නමට දෙපාරක් bath දාලා. එක පාරක් ඇති!",
+      AhannaError: "ahanna() ඇහුවට උත්තරයක් කියවගන්න බැරි වුණා. ඉන්පුට් දීලා නැද්ද? නැත්නම් එක පේළියක් 1 MiB ඉක්මවලාද?"
+    },
+    comparison: {
+      title: "Buriyani හයි ලෙවල්ද? ඔව්, හැදුවෙම එහෙමයි!",
+      intro: "හයි ලෙවල් භාෂාවකින් කෝඩ් ලියද්දී මැෂින් එක ඇතුළේ වෙන හැම දේම ඔයාට බලාගන්න ඕනෙ නෑ. ඔන්න කුස්සි දෙකටම එකම වැඩේ. ඔක්කොම පිඟන් කීයද කියලා ගණන් කරලා ප්‍රින්ට් කරන්න!",
+      buriyaniLines: "පේළි 6යි",
+      cppLines: "පේළි 12යි",
+      memory: "මෙමරි ගැන වද වෙන්න එපා",
+      memoryInfo: "පොයින්ටර්ස්, malloc, free ඕනෙ නෑ. පිඟන් හෝදන වැඩේ Go වල garbage collector බලාගන්නවා.",
+      types: "ටයිප් එක මාරු කරන්න පුළුවන්",
+      typesInfo: "මුලින් {declaration} කියලා ලියලා පස්සේ {assignment} කිව්වත් අවුලක් නෑ.",
+      structures: "පිඟන් එහෙම ගේන්න ඕනෙ නෑ",
+      structuresInfo: "ලිස්ට්, මැප්, ස්ට්‍රිං ඔක්කොම මුල ඉඳන්ම තියෙනවා.",
+      recipes: "රෙසිපියකට තවත් රෙසිපියක් දෙමු",
+      recipesInfo: "රෙසිපියකට තමන් හදපු තැන තිබුණු වේරියබල් මතකයි (closures). තමන්වම ආයෙ රන් කරන්නත් පුළුවන් (recursion).",
+      compile: "වෙනම කම්පයිල් කරන්න ඕනෙ නෑ",
+      compileInfo: "ඉන්ටර්ප්‍රිටර් එක ඔයාගේ කෝඩ් එකෙන් හදපු syntax tree එක දිගේ ගිහින් කෝඩ් එක කෙළින්ම රන් කරනවා.",
+      platforms: "ඕන තැනක උයමු",
+      platformsInfo: "ටර්මිනල් එකේ CLI එකෙන් හරි බ්‍රවුසරෙන් හරි රන් වෙන්නේ එකම Go කෝඩ් එක.",
+      summary: "මෙතැන C++ කෝඩ් එක ටිකක් දිගයි. ඒත් දත්ත වර්ග, මෙමරි පාවිච්චිය, වේගය වගේ දේවල් හුඟක් සියුම්ව පාලනය කරන්න C++ වලින් පුළුවන්. ගේම් එන්ජින්වලටයි කොටස් ගනුදෙනු පද්ධතිවලටයි C++ තෝරගන්නෙත් ඒකයි. හයි ලෙවල්, ලෝ ලෙවල් කියන්නේ භාෂාවේ ලෙවල් එක. කෝකියාගේ ලෙවල් එක නෙවෙයි!"
+    },
+    layers: {
+      title: "Buriyani වැඩ කරන හැටි තට්ටුවෙන් තට්ටුව බලමු",
+      intro: "හොඳ දම් බුරියානියක් වගේමයි. උඩින්ම ඔයා ලියන කෝඩ් එක. යටින්ම CPU එකට තේරෙන උපදෙස්.",
+      source: "ඔයාගේ .bry කෝඩ් එක",
+      highest: "උඩින්ම",
+      interpreter: "Buriyani ඉන්ටර්ප්‍රිටර් එක",
+      interpreterInfo: "lexer එක කෝඩ් එක කෑලිවලට වෙන් කරනවා. parser එක ඒවයින් syntax tree එක හදනවා. evaluator එක ඒක දිගේ ගිහින් කෝඩ් එක රන් කරනවා. තුනම ලියලා තියෙන්නේ Go වලින්.",
+      wasmInfo: "{flags} දාලා කම්පයිල් කරපු කෝඩ් එක",
+      bytecode: "බයිට්කෝඩ්",
+      browser: "බ්‍රවුසරේ එන්ජිම",
+      browserInfo: "උදාහරණයක් විදිහට Chrome වල තියෙන V8 එන්ජිම ලියලා තියෙන්නේ C++ වලින්.",
+      machine: "මැෂින් කෝඩ්",
+      machineInfo: "CPU එක ඇත්තටම ක්‍රියාත්මක කරන උපදෙස්",
+      lowest: "යටින්ම",
+      quote: "හැම හයි ලෙවල් භාෂාවක් යටම ලෝ ලෙවල් තට්ටු තියෙනවා. ඒ තට්ටු තමයි මුළු හට්ටියම දරාගෙන ඉන්නේ."
+    },
+    benchmarks: {
+      title: "බෙන්ච්මාර්ක්ස් (හරිම විද්‍යාත්මකයි!)",
+      intro: "අපි මැන්නේ වැදගත්ම දේවල් ටික.",
+      note: "මේ ගණන් විහිළුවට හදපුවා. ඇත්තටම මැනලා නෑ. වේගෙ ඕනෙ නම් C++. දවල්ට කන්න නම් බුරියානි!"
+    },
+    faq: {
+      title: "කවුන්ටරේදී නිතර අහන ප්‍රශ්න",
+      realQuestion: "Buriyani ඇත්තටම ප්‍රෝග්‍රැමිං ලැන්ග්වේජ් එකක්ද?",
+      realAnswer: "ඔව් කියන්නත් පුළුවන්, නෑ කියන්නත් පුළුවන්. ලෙක්සර් එකයි පාර්සර් එකයි ඉන්ටර්ප්‍රිටර් එකයි තුනම ඇත්ත. ලියලා තියෙන්නේ Go වලින්. විහිළුව තියෙන්නේ කීවර්ඩ්වල!",
+      beginnerQuestion: "කෝඩ් ලියන්න පටන් ගන්න අයට Buriyani හොඳයිද?",
+      beginnerAnswer: "පළවෙනි දවසේ ඉතින් හැම ලැන්ග්වේජ් එකක්ම එන්ට්‍රි ලෙවල් තමයි. ලෙවල් එක තීරණය වෙන්නේ ඔයා ඒකෙන් හදන දේ අනුවයි.",
+      paperQuestion: "කඩදාසියක Buriyani ලියන්න පුළුවන්ද?",
+      paperAnswer: "ලියන්න පුළුවන්! හැබැයි රන් කරන්න නම් අනිත් ලැන්ග්වේජ් වගේම මේකටත් කම්පියුටරයක් ඕනෙ.",
+      ahannaQuestion: "මෙතැන ahanna() අහන ප්‍රශ්නවලට උත්තර දෙන්නේ කොහොමද?",
+      ahannaAnswer: "‘කන්න ▶’ ඔබන්න කලින් ‘ahanna() එකට ඉන්පුට්’ කියන කොටුවේ උත්තර ටික ලියන්න. පේළියකට එක ගානේ. රිසල්ට් එකේ හැම ප්‍රශ්නෙකටම පස්සේ ඒකට දුන්නු උත්තරේ පේනවා. ටර්මිනල් එකේදී නම් ahanna() අහන වෙලාවටම උත්තර දෙන්නත් පුළුවන්, පයිප් එකකින් උත්තර එවන්නත් පුළුවන්. උත්තර ඉවර වුණාම ලැබෙන්නේ his_pingana.",
+      flavoursQuestion: "චිකන් ද, මටන් ද?",
+      flavoursAnswer: "දෙකම හරි! බිත්තර දැම්මත් කම්පයිල් වෙනවා. වෙජිටබල් බුරියානිත් v0.4 මෙනුවට දාන්න හිතාගෙන ඉන්නේ.",
+      productionQuestion: "ප්‍රොඩක්ෂන් එකට ලෑස්තිද?",
+      productionAnswer: "ප්‍රොඩක්ෂන් එක දවල් කෑම නම් ඔව්!",
+      internsQuestion: "ඉන්ටර්න්ලාට Buriyani කෝඩ් එක කෙළින්ම ප්‍රොඩක්ෂන් දාන්න පුළුවන්ද?",
+      internsAnswer: "බෑ! කුස්සියෙන් එළියට යන්න කලින් හැම හට්ටියකම රස සීනියර් ෂෙෆ් කෙනෙක් බලනවා. කෝඩ් එකත් එහෙමයි. ඉන්ටර්න්ලා ලියනවා, සීනියර් ඉංජිනියර්ලා රිවීව් කරනවා. ඊට පස්සේ තමයි ප්‍රොඩක්ෂන් දාන්නේ. කවුරුත් රිවීව් නොකරපු කෝඩ් එකක් ප්‍රොඩක්ෂන් එකේදී අඩිය ඇල්ලුවොත් වැරැද්ද තියෙන්නේ වැඩේ කරපු පිළිවෙළේ. ඉන්ටර්න්ගේ නෙවෙයි.",
+      goQuestion: "Go තෝරගත්තේ ඇයි?",
+      goAnswer: "ඉක්මනට බිල්ඩ් වෙනවා, garbage collector එකකුත් තියෙනවා. WebAssembly වලට කම්පයිල් කරන්න පුළුවන් නිසා මුළු වැඩේම බ්‍රවුසරේ රන් වෙනවා. අනික ඉතින් කෝකියත් Go වලට කැමතියි!"
+    },
+    roadmap: {
+      title: "ඊළඟට උයන්නේ මොනවද?"
+    },
+    install: {
+      title: "ටර්මිනල් එකෙත් උයමු",
+      intro: "මේ ඉන්ටර්ප්‍රිටර් එකම CLI එකක් විදිහටත් තියෙනවා. ඔයාගේ කෝඩ් එක .bry ෆයිල් එකක් විදිහට සේව් කරලා රන් කරන්න.",
+      requirements: "Go 1.22 හරි ඊට වඩා අලුත් වර්ෂන් එකක් හරි ඕනෙ. සෝස් කෝඩ් එක, issues සහ pull requests ඔක්කොම මෙතැනින් බලන්න පුළුවන්. {repository}"
+    },
+    contribute: {
+      title: "එන්න, අපිත් එක්ක උයමු!",
+      intro: "Buriyani ඕපන් සෝස්. කුස්සියේ දොරත් ඇරලා! අලුත් කීවර්ඩ් එකක්, රෙසිපියක්, එරර් එකක් තවත් පැහැදිලිව කියන හැටියක් හරි එඩිටර් එකට අලුත් වැඩක් හරි හිතේ තියෙනවද? අදහස් වගේම pull requests එවන්නත් පුළුවන්.",
+      feature: "මෙනුවට අලුත් දෙයක්?",
+      featureInfo: "අලුත් කීවර්ඩ් එකක් හරි රෙසිපියක් හරි මතක් වුණාද? GitHub එකේ issue එකක් දාලා අපිටත් කියන්න.",
+      openIssue: "අදහස කියන්න →",
+      code: "කෝඩ් එකට අත දෙමු",
+      codeInfo: "රෙපෝ එක fork කරලා {command} රන් කරන්න. ඊට පස්සේ pull request එකක් එවන්න. මේ ඔයාගේ පළවෙනි එක වුණත් කමක් නෑ!",
+      guide: "කරන හැටි බලන්න →",
+      bug: "හට්ටිය අඩිය ඇල්ලුවද?",
+      bugInfo: "බග් එකක් හම්බවුණාද? එරර් එක කියවලා තවත් පැටලුණාද? ඒ වෙලාවේ රන් කරපු කෝඩ් එක අපිට එවන්න.",
+      report: "බග් එක ගැන කියන්න →"
+    },
+    footer: {
+      summary: "Buriyani ඉන්ටර්ප්‍රිටර් එක ලියලා තියෙන්නේ Go වලින්. කම්පයිල් කරන්නේ WebAssembly වලට. රන් කරන්නේ C++ වලින් ලියපු බ්‍රවුසර් එන්ජිමක්.",
+      credit: "මේක {author} විහිළුවට හදපු ප්‍රෝග්‍රැමිං ලැන්ග්වේජ් එකක්. කිසිම කෑම කඩයක් එක්ක අපේ සම්බන්ධයක් නෑ. කම්පයිල් කරද්දී කිසිම කුකුළෙකුට හානියක් වුණේ නෑ. දැනට තියෙන්නේ v0.1 “Chicken Dum” කෙටුම්පත."
     }
   }
 };
@@ -183,6 +366,12 @@ function applyTranslations(lang) {
     if ([...slots.keys()].every(slot => parts.includes(slot))) {
       el.replaceChildren(...parts.map(part => slots.get(part) ?? part));
     }
+  }
+
+  // Stacked rows use the same translated headings as the desktop table.
+  const headers = document.querySelectorAll("#menu thead th");
+  for (const cell of document.querySelectorAll("#kw td")) {
+    cell.dataset.l = headers[cell.cellIndex].textContent;
   }
 
   for (const attr of ["placeholder", "aria-label"]) {
