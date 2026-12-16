@@ -36,6 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful, confident developer tool; a joke that actually runs.
    IDEA: a sealed dum pot of biryani, cooked in layers, each layer an abstraction.
@@ -56,6 +57,29 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 button{font:600 15px Hind,sans-serif;min-height:44px;border-radius:999px;cursor:pointer;border:2px solid currentColor;padding:0 18px;background:none;color:inherit}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--chili);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* Keep the Latin faces first in mixed text. Leave extra room for Sinhala vowel signs. */
+:root{--sinhala:"Noto Sans Sinhala","Nirmala UI","Sinhala Sangam MN",system-ui,sans-serif}
+body:lang(si){font:400 16px/1.8 Hind,var(--sinhala)}
+nav .links a:lang(si){flex:none;font:500 14px/1.7 Hind,var(--sinhala);padding-block:10px;white-space:nowrap}
+.language span:lang(si){font:600 14px/1.8 var(--sinhala)}
+button[data-i18n]:lang(si){font:600 14px/1.6 Hind,var(--sinhala);padding-block:6px;max-width:100%}
+.hero h1:lang(si){font-size:clamp(42px,4vw,48px);max-width:16em;line-height:1.45}
+h2:lang(si){font-size:clamp(32px,3vw,36px);line-height:1.45}
+:is(h1,h2,h3,.ly b,.layers blockquote,.road b,.contrib .cards b,footer p b):lang(si){
+  font-family:"Baloo 2",var(--sinhala);font-weight:700;overflow-wrap:anywhere
+}
+:is(h3,.ly b,.layers blockquote,.road b,.contrib .cards b,footer p b):lang(si){line-height:1.6}
+:is(.pill,.menu th,.cmp h3 small,.ly i,.faq summary,#out .dim):lang(si){
+  font-family:Hind,var(--sinhala);line-height:1.8
+}
+#stdin:lang(si)::placeholder{font-family:Hind,var(--sinhala);line-height:1.8}
+.oh:lang(si){flex-wrap:wrap}
+@media(max-width:480px){
+  .hero h1:lang(si){font-size:clamp(30px,8.75vw,42px)}
+  h2:lang(si){font-size:clamp(25px,7vw,32px)}
+}
 </style>
 </head>
 <body>
@@ -81,8 +105,29 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 nav{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:14px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 26px/1 "Baloo 2",sans-serif;margin-right:auto}
 .brand svg{width:44px;height:44px}.brand small{font:600 13px Hind,sans-serif;opacity:.75;margin-left:2px}
-nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}nav .links a{color:inherit;text-decoration:none;font-weight:600;padding:8px 0}
+nav .links{display:flex;flex:1 1 0;justify-content:flex-end;gap:4px 18px;flex-wrap:wrap}nav .links a{color:inherit;text-decoration:none;font-weight:600;padding:8px 0}
 nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+/* The inset track sits inside a full 44px touch target. */
+.language:not([hidden]){display:grid;align-items:center;position:relative;flex:none;order:1;border:0;padding:6px 0;font:600 14px/1.8 Hind,system-ui,sans-serif}
+.language::before,.language span{grid-area:1/1}
+.language::before{content:"";align-self:stretch;border-radius:inherit;background:#2a12081a;box-shadow:inset 0 1px 3px #160b0538,0 1px 0 #fff6e330}
+.language:hover::before{background:#2a12082b}
+.language svg{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:4px;border-radius:50%;background:var(--saf-ink);color:var(--saf);box-shadow:0 1px 3px #160b0540;transition:left .2s ease}
+.language span[lang=si]{padding:0 11px 0 34px}
+.language span[lang=en]{padding:0 34px 0 11px}
+/* Reserve space for both names so switching languages never resizes the track. */
+html[lang=en] .language span[lang=en],html[lang=si] .language span[lang=si]{visibility:hidden}
+html[lang=si] .language svg{left:calc(100% - 28px)}
+@media(forced-colors:active){.language::before,.language svg{outline:1px solid ButtonText}}
+@media(max-width:1100px){
+  nav .links{order:2;flex-basis:100%;justify-content:center}
+}
+@media(max-width:480px){
+  nav{gap:8px}
+  .brand{gap:5px;font-size:22px}
+  .brand svg{width:36px;height:36px}
+  nav .links{gap:0 14px;font-size:15px}
+}
 .hero{padding:clamp(20px,4vw,48px) max(5vw,16px) clamp(36px,5vw,64px);text-align:center}
 .hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;max-width:18ch;margin-inline:auto}
 .hero p{max-width:60ch;margin:12px auto 0;font-size:18px}
@@ -91,6 +136,15 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 <header class="top">
 <nav aria-label="Main" data-i18n-aria-label="nav.main">
   <a class="brand" href="#play"><svg aria-hidden="true"><use href="#logo"/></svg>buriyani<small>.bry</small></a>
+  <button class="language" type="button" data-i18n-aria-label="nav.language" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5"/>
+      <ellipse cx="12" cy="12" rx="4.3" ry="9.5"/>
+      <path d="M2.5 12h19"/>
+    </svg>
+    <span lang="si">සිංහල</span>
+    <span lang="en">English</span>
+  </button>
   <div class="links">
     <a href="#play" data-i18n="nav.playground">Playground</a>
     <a href="#menu" data-i18n="nav.syntax">Syntax</a>
@@ -519,7 +573,17 @@ src.addEventListener("keydown", e => {
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
 });
 $("reset").addEventListener("click", () => load(current));
-async function copyText(t, btn) { try { await navigator.clipboard.writeText(t); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Select and copy"; } setTimeout(() => btn.textContent = "Copy", 1600); }
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = window.t?.("playground.copied") ?? "Copied";
+  } catch {
+    btn.textContent = window.t?.("playground.copyManually") ?? "Select and copy";
+  }
+  setTimeout(() => {
+    btn.textContent = window.t?.(btn.dataset.i18n) ?? "Copy";
+  }, 1600);
+}
 $("copy").addEventListener("click", e => copyText(src.value, e.currentTarget));
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.previousElementSibling.textContent, b)));
 

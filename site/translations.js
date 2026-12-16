@@ -6,6 +6,7 @@ const T = {
     title: "Buriyani Language: a high-level language, slow cooked in Go",
     nav: {
       main: "Main",
+      language: "Switch to Sinhala (සිංහල)",
       playground: "Playground",
       syntax: "Syntax",
       comparison: "High-level?",
@@ -23,6 +24,8 @@ const T = {
       examples: "Examples",
       editor: "Buriyani code editor",
       copy: "Copy",
+      copied: "Copied",
+      copyManually: "Select and copy",
       reset: "Reset",
       run: "Kanna ▶",
       input: "Input for ahanna()",
@@ -119,18 +122,21 @@ const T = {
   si: {
     nav: {
       main: "ප්‍රධාන මෙනුව",
+      language: "English වලට මාරු වෙමු",
       playground: "කෝඩ් ලියමු",
-      syntax: "කෝඩ් මෙනුව",
+      syntax: "මෙනුව",
       comparison: "හයි ලෙවල්ද?",
-      layers: "කොහොමද වැඩ කරන්නේ?",
-      faq: "නිතර අහන දේවල්",
-      install: "ඉන්ස්ටෝල් කරමු",
+      layers: "වැඩ කරන හැටි",
+      faq: "ප්‍රශ්න",
+      install: "ඉන්ස්ටෝල්",
       contribute: "එකට උයමු"
     },
     playground: {
       examples: "උදාහරණ",
       editor: "Buriyani කෝඩ් ලියන තැන",
       copy: "කොපි කරන්න",
+      copied: "ඔන්න කොපි වුණා!",
+      copyManually: "තෝරලා කොපි කරන්න",
       reset: "ආයෙ මුලට",
       run: "කන්න ▶",
       input: "ahanna() ඇහුවොත්?",
@@ -144,18 +150,27 @@ const T = {
   }
 };
 
-function t(key, lang = document.documentElement.lang) {
+function resolveTranslation(key, lang = document.documentElement.lang) {
   const path = key.split(".");
   const lookup = messages => path.reduce((value, part) => value?.[part], messages);
-  return lookup(T[lang]) ?? lookup(T.en);
+  const message = lookup(T[lang]);
+  return message == null ? { lang: "en", message: lookup(T.en) } : { lang, message };
 }
+
+function t(key, lang) {
+  return resolveTranslation(key, lang).message;
+}
+
+const languagePicker = document.querySelector("nav .language");
 
 function applyTranslations(lang) {
   document.documentElement.lang = Object.hasOwn(T, lang) ? lang : "en";
 
   for (const el of document.querySelectorAll("[data-i18n]")) {
-    const message = t(el.dataset.i18n);
+    const { lang: textLang, message } = resolveTranslation(el.dataset.i18n);
     if (typeof message !== "string") continue;
+    // Keep English fallback text in its own language for typography and screen readers.
+    el.lang = textLang;
     if (!el.childElementCount) {
       el.textContent = message;
       continue;
@@ -179,4 +194,21 @@ function applyTranslations(lang) {
   }
 }
 
-applyTranslations(document.documentElement.lang);
+let savedLanguage = "en";
+try {
+  savedLanguage = localStorage.getItem("bry-lang");
+} catch {
+  // Storage is optional. Visitors can still switch languages on this page.
+}
+applyTranslations(savedLanguage);
+
+languagePicker.addEventListener("click", () => {
+  const next = document.documentElement.lang === "si" ? "en" : "si";
+  applyTranslations(next);
+  try {
+    localStorage.setItem("bry-lang", next);
+  } catch {
+    // Keep the selection even if the browser won't save it.
+  }
+});
+languagePicker.hidden = false;
