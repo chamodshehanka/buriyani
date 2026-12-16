@@ -1,6 +1,7 @@
 // Keys match the dotted paths in data-i18n, data-i18n-placeholder and
 // data-i18n-aria-label. Use plain text and keep named slots such as {author}
 // in the sentence. The corresponding links and code stay in index.html.
+// {value} stands for a live number, download size or HTTP status.
 const T = {
   en: {
     title: "Buriyani Language: a high-level language, slow cooked in Go",
@@ -33,8 +34,39 @@ const T = {
       inputPlaceholder: "Answers go here, one per line",
       output: "Output",
       warming: "Pot eka heat wenawa…",
+      ready: "Ready. Bath lesthi.",
+      loadFailed: "Could not load",
+      missingScript: "wasm_exec.js did not load",
+      downloadFailed: "Could not download buriyani.wasm (HTTP {value})",
+      startFailed: "The interpreter did not start.",
+      noOutput: "(no output)",
+      served: "Served hot in {value} ms",
+      burnt: "Burnt in {value} ms",
+      chef: "Chef's tip:",
       runHint: "Press Kanna ▶ (or Ctrl + Enter) to run.",
       note: "Runs entirely in your browser: the Go interpreter is compiled to WebAssembly. Prices in the examples are made up."
+    },
+    examples: {
+      Hello: "Hello",
+      Order: "Order",
+      Recipes: "Recipes",
+      Menu: "Menu",
+      Ahanna: "Ahanna",
+      Dessert: "Dessert",
+      Errors: "Errors"
+    },
+    loading: {
+      rice: "Soaking the basmati… {value} MB",
+      marinade: "Marinating the AST… {value} MB",
+      onions: "Frying the onions… {value} MB",
+      seal: "Sealing the dum… {value} MB",
+      heat: "Pot eka heat wenawa… {value} MB"
+    },
+    tips: {
+      line: "Read the line number first. The chef always says where it burnt.",
+      braces: "Every { needs a }. Like every buriyani needs a raita.",
+      declare: "Declare with bath before you use it. You can't eat rice you didn't cook.",
+      cpp: "Even C++ programmers get errors. They just get longer ones."
     },
     syntax: {
       title: "The menu",
@@ -119,7 +151,23 @@ const T = {
     benchmarks: {
       title: "Benchmarks (very scientific)",
       intro: "We measured what matters.",
-      note: "These are jokes, not measurements. For real speed, use C++. For lunch, use buriyani."
+      note: "These are jokes, not measurements. For real speed, use C++. For lunch, use buriyani.",
+      speed: "Raw speed",
+      speedCpp: "fast",
+      speedBry: "lunch pace",
+      speedCaption: "C++ wins. We are not even close. Respect.",
+      aroma: "Aroma",
+      aromaCpp: "none",
+      aromaBry: "strong",
+      aromaCaption: "Measured from the next desk.",
+      lines: "Lines for hello world",
+      linesCpp: "5 lines",
+      linesBry: "3 lines",
+      linesCaption: "Shorter is not better. It is just shorter.",
+      paper: "Runs on paper",
+      paperCpp: "no",
+      paperBry: "no",
+      paperCaption: "A tie. Code needs a computer. Every language agrees."
     },
     faq: {
       title: "Frequently asked at the counter",
@@ -141,7 +189,15 @@ const T = {
       goAnswer: "Fast builds, a garbage collector, and it compiles to WebAssembly so the whole thing runs in your browser. Also, the chef likes Go."
     },
     roadmap: {
-      title: "Roadmap"
+      title: "Roadmap",
+      now: "Now",
+      chicken: "Variables, recipes, plates, menus, errors.",
+      next: "Next",
+      mutton: "Modules. Takes longer to cook, as expected.",
+      later: "Later",
+      lamprais: "Async, wrapped in a banana leaf.",
+      someday: "Someday",
+      kottu: "Concurrency. You will hear it before you see it."
     },
     install: {
       title: "Cook it in your terminal",
@@ -198,8 +254,39 @@ const T = {
       inputPlaceholder: "උත්තර ටික මෙතන ලියන්න, පේළියකට එක ගානේ",
       output: "රිසල්ට් එක",
       warming: "ඔන්න හට්ටිය රත් වෙනවා…",
+      ready: "බත් ලෑස්තියි! දැන් කන්න පුළුවන්.",
+      loadFailed: "ලෝඩ් කරගන්න බැරි වුණා",
+      missingScript: "wasm_exec.js ලෝඩ් වුණේ නෑ.",
+      downloadFailed: "buriyani.wasm බාගන්න බැරි වුණා (HTTP {value})",
+      startFailed: "ඉන්ටර්ප්‍රිටර් එක පටන් ගත්තේ නෑ.",
+      noOutput: "(මේ පාර ප්‍රින්ට් කරන්න දෙයක් නෑ)",
+      served: "{value} ms කින් උණු උණුවෙම බෙදුවා!",
+      burnt: "{value} ms කින් අඩිය ඇල්ලුවා!",
+      chef: "කෝකියාගෙන් පොඩි ටිප් එකක්!",
       runHint: "බඩගිනිද? ‘කන්න ▶’ ඔබන්න. Ctrl + Enter වුණත් හරි!",
       note: "Go වලින් ලියපු ඉන්ටර්ප්‍රිටර් එක WebAssembly වලට කම්පයිල් කරලා තියෙන නිසා උයන වැඩ ඔක්කොම වෙන්නේ ඔයාගේ බ්‍රවුසරේමයි. උදාහරණවල ගණන් නම් අපි හිතලා දාපු ඒවා. ඒ ගණන්වලට බුරියානි ඉල්ලන්න එපා!"
+    },
+    examples: {
+      Hello: "ආයුබෝවන්",
+      Order: "ඕඩරේ",
+      Recipes: "රෙසිපි",
+      Menu: "මෙනුව",
+      Ahanna: "අහන්න",
+      Dessert: "අතුරුපස",
+      Errors: "එරර්ස්"
+    },
+    loading: {
+      rice: "බාස්මතී හාල් පෙඟෙන්න දානවා… {value} MB",
+      marinade: "AST එකට තුනපහ අතගානවා… {value} MB",
+      onions: "ලූනු බදිනවා… {value} MB",
+      seal: "දම් එකට හට්ටිය වහනවා… {value} MB",
+      heat: "ඔන්න හට්ටිය රත් වෙනවා… {value} MB"
+    },
+    tips: {
+      line: "මුලින්ම පේළි අංකය බලන්න. අඩිය ඇල්ලුවේ කොතැනද කියලා කෝකියා කියනවානේ!",
+      braces: "හැම { එකකටම } එකක් ඕනෙ. බුරියානියට රයිතා ඕනෙ වගේමයි!",
+      declare: "පාවිච්චි කරන්න කලින් bath දාලා වේරියබල් එක හදන්න. උයන්න කලින් බත් කන්න බෑනේ!",
+      cpp: "C++ ලියන අයටත් එරර් එනවා. ඒ අයට එන ඒවා තව දිගයි!"
     },
     syntax: {
       title: "අද මෙනුව",
@@ -237,7 +324,7 @@ const T = {
     errors: {
       title: "අඩිය ඇල්ලුවේ කොතැනද?",
       intro: "හැම එරර් එකකම පේළි අංකයත් එක්ක වැරදුණේ මොකක්ද කියලා සිංග්ලිෂ්වලින්ම කියනවා.",
-      BathPichchilaError: "බත අඩිය ඇල්ලුවා! කෝඩ් එකේ සින්ටැක්ස් වැරැද්දක්. } හරි උද්ධෘත ලකුණක් හරි මඟ හැරුණද බලන්න.",
+      BathPichchilaError: "බත අඩිය ඇල්ලුවා! කෝඩ් එකේ සින්ටැක්ස් වැරැද්දක්. } හරි quote ලකුණක් හරි මඟ හැරුණද බලන්න.",
       IngredientMissingError: "ඔය නමින් වේරියබල් එකක් තාම හදලා නෑ. මුලින්ම bath දාලා ඒක හදමු.",
       KukulBathMixError: "ඔය දෙක එකට අනන්න බෑ! එකිනෙකට ගැළපෙන්නේ නැති ටයිප් දෙකක් මිශ්‍ර කරන්න හදලා.",
       HisPinganaError: "පිඟාන හිස්! බින්දුවෙන් බෙදන්න හැදුවද? නැත්නම් ලිස්ට් එකේ අන්තිම තැනත් පහු කරලා අගයක් හෙව්වද?",
@@ -284,7 +371,23 @@ const T = {
     benchmarks: {
       title: "බෙන්ච්මාර්ක්ස් (හරිම විද්‍යාත්මකයි!)",
       intro: "අපි මැන්නේ වැදගත්ම දේවල් ටික.",
-      note: "මේ ගණන් විහිළුවට හදපුවා. ඇත්තටම මැනලා නෑ. වේගෙ ඕනෙ නම් C++. දවල්ට කන්න නම් බුරියානි!"
+      note: "මේ ගණන් විහිළුවට හදපුවා. ඇත්තටම මැනලා නෑ. වේගෙ ඕනෙ නම් C++. දවල්ට කන්න නම් බුරියානි!",
+      speed: "කොච්චර වේගවත්ද?",
+      speedCpp: "පට්ට වේගෙන්",
+      speedBry: "දවල් කෑම වෙද්දී",
+      speedCaption: "C++ දිනුම්. අපි අහලකවත් නෑ. තොප්පිය ගලවලා ආචාර කරනවා!",
+      aroma: "සුවඳ කොහොමද?",
+      aromaCpp: "සුවඳක් නෑ",
+      aromaBry: "හොඳටම සුවඳයි",
+      aromaCaption: "එහා මේසෙට ගිහින් තමයි මැන්නේ.",
+      lines: "Hello World ලියන්න පේළි කීයද?",
+      linesCpp: "පේළි 5යි",
+      linesBry: "පේළි 3යි",
+      linesCaption: "කොට වුණා කියලා වඩා හොඳයි කියන්න බෑ. කොටයි කියලා නම් කියන්න පුළුවන්.",
+      paper: "කඩදාසියක රන් වෙනවද?",
+      paperCpp: "නෑ",
+      paperBry: "නෑ",
+      paperCaption: "දෙන්නම සමයි! කෝඩ් රන් කරන්න කම්පියුටරයක් ඕනෙ කියන එකට හැම භාෂාවම එකඟයි."
     },
     faq: {
       title: "කවුන්ටරේදී නිතර අහන ප්‍රශ්න",
@@ -306,7 +409,15 @@ const T = {
       goAnswer: "ඉක්මනට බිල්ඩ් වෙනවා, garbage collector එකකුත් තියෙනවා. WebAssembly වලට කම්පයිල් කරන්න පුළුවන් නිසා මුළු වැඩේම බ්‍රවුසරේ රන් වෙනවා. අනික ඉතින් කෝකියත් Go වලට කැමතියි!"
     },
     roadmap: {
-      title: "ඊළඟට උයන්නේ මොනවද?"
+      title: "ඊළඟට උයන්නේ මොනවද?",
+      now: "දැන්",
+      chicken: "වේරියබල්, රෙසිපි, පිඟන්, මෙනු, එරර්ස්.",
+      next: "ඊළඟට",
+      mutton: "මොඩියුල්ස්. මටන් ඉතින් තැම්බෙන්න ටිකක් වෙලා යනවානේ!",
+      later: "ඊට පස්සේ",
+      lamprais: "කෙසෙල් කොළේ ඔතපු async.",
+      someday: "කවදා හරි",
+      kottu: "වැඩ කීපයක් එකවර කරමු (concurrency). කොත්තුව පේන්න කලින් සද්දෙ ඇහෙයි!"
     },
     install: {
       title: "ටර්මිනල් එකෙත් උයමු",
@@ -346,27 +457,37 @@ function t(key, lang) {
 
 const languagePicker = document.querySelector("nav .language");
 
+// Keep the active message and its value on the element. Changing languages
+// can then update the label without repeating the action that produced it.
+function setMessage(el, key, value) {
+  el.dataset.i18n = key;
+  if (value == null) delete el.dataset.i18nValue;
+  else el.dataset.i18nValue = value;
+  translateElement(el);
+}
+
+function translateElement(el) {
+  const { lang, message } = resolveTranslation(el.dataset.i18n);
+  if (typeof message !== "string") return;
+  el.lang = lang;
+  if (!el.childElementCount) {
+    el.textContent = message.replace("{value}", () => el.dataset.i18nValue ?? "");
+    return;
+  }
+
+  // Reuse the original nodes so translators can reorder links and inline code
+  // without supplying HTML. Leave the sentence intact if a slot is missing.
+  const slots = new Map(Array.from(el.children, child => [`{${child.dataset.i18nSlot}}`, child]));
+  const parts = message.split(/(\{\w+\})/g);
+  if ([...slots.keys()].every(slot => parts.includes(slot))) {
+    el.replaceChildren(...parts.map(part => slots.get(part) ?? part));
+  }
+}
+
 function applyTranslations(lang) {
   document.documentElement.lang = Object.hasOwn(T, lang) ? lang : "en";
 
-  for (const el of document.querySelectorAll("[data-i18n]")) {
-    const { lang: textLang, message } = resolveTranslation(el.dataset.i18n);
-    if (typeof message !== "string") continue;
-    // Keep English fallback text in its own language for typography and screen readers.
-    el.lang = textLang;
-    if (!el.childElementCount) {
-      el.textContent = message;
-      continue;
-    }
-
-    // Reuse the original nodes so translators can reorder links and inline code
-    // without supplying HTML. Leave the sentence intact if a slot is missing.
-    const slots = new Map(Array.from(el.children, child => [`{${child.dataset.i18nSlot}}`, child]));
-    const parts = message.split(/(\{\w+\})/g);
-    if ([...slots.keys()].every(slot => parts.includes(slot))) {
-      el.replaceChildren(...parts.map(part => slots.get(part) ?? part));
-    }
-  }
+  document.querySelectorAll("[data-i18n]").forEach(translateElement);
 
   // Stacked rows use the same translated headings as the desktop table.
   const headers = document.querySelectorAll("#menu thead th");

@@ -209,7 +209,14 @@ html[lang=si] .language svg{left:calc(100% - 28px)}
 #out{margin:0;padding:16px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;flex:1;overflow:auto;max-height:420px}
 .err{color:#ff8a7a}.err b{color:#ff6b5b}.dim{color:#a4876f}
 .note{color:var(--saf-ink);opacity:.8;font-size:14px;margin:14px auto 0;max-width:1240px;text-align:center}
-@media(max-width:600px){.ed{min-height:340px}.bar .ghost{display:none}}
+@media(max-width:600px){
+  .ed{min-height:340px}
+  .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chips,.run{grid-column:1/-1}
+  .bar .ghost{padding-inline:8px}
+  .chip{min-height:44px;padding-inline:10px}
+  .oh{flex-wrap:wrap}
+}
 </style>
 <section class="play" id="play" aria-label="Playground" data-i18n-aria-label="nav.playground">
 <div class="pg">
@@ -229,7 +236,7 @@ html[lang=si] .language svg{left:calc(100% - 28px)}
         <label class="oh" for="stdin"><span data-i18n="playground.input">Input for ahanna()</span><span data-i18n="playground.inputHint">one answer per line</span></label>
         <textarea id="stdin" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Answers go here, one per line" data-i18n-placeholder="playground.inputPlaceholder"></textarea>
       </div>
-      <div class="oh"><span data-i18n="playground.output">Output</span><span id="stat"><span data-i18n="playground.warming">Pot eka heat wenawa…</span></span></div>
+      <div class="oh"><span data-i18n="playground.output">Output</span><span id="stat" data-i18n="playground.warming">Pot eka heat wenawa…</span></div>
       <pre id="out" aria-live="polite"><span class="dim" data-i18n="playground.runHint">Press Kanna ▶ (or Ctrl + Enter) to run.</span></pre>
     </div>
   </div>
@@ -392,7 +399,12 @@ int main() {
 .bar2{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px;margin-top:6px}
 .bar2 .t{height:18px;border-radius:9px;background:var(--line);overflow:hidden}.bar2 .t i{display:block;height:100%;border-radius:9px;background:var(--chili)}
 .bar2 .t i.bry{background:var(--saf)}:root[data-theme=dark] .bar2 .t i.bry{background:#f4a50b}
-.bar2 span:last-child{text-align:right;white-space:nowrap;color:var(--mut)}
+.bar2 span:last-child{text-align:right;color:var(--mut)}
+.bar2:lang(si){grid-template-columns:7em minmax(0,1fr) 9em}
+@media(max-width:600px){
+  .bar2,.bar2:lang(si){grid-template-columns:1fr 2fr;gap:4px 8px}
+  .bar2 .t{grid-column:1/-1;grid-row:2}
+}
 .bench .cap{color:var(--mut);font-size:15px;margin:6px 0 0}
 .bench small{display:block;color:var(--mut);margin-top:22px;font-size:14px;text-align:center}
 </style>
@@ -400,7 +412,32 @@ int main() {
 <div class="wrap">
   <h2 data-i18n="benchmarks.title">Benchmarks (very scientific)</h2>
   <p class="lead" data-i18n="benchmarks.intro">We measured what matters.</p>
-  <div class="rows" id="rows"></div>
+  <div class="rows" id="rows">
+    <div>
+      <h3 data-i18n="benchmarks.speed">Raw speed</h3>
+      <div class="bar2"><span>C++</span><div class="t"><i style="width:100%"></i></div><span data-i18n="benchmarks.speedCpp">fast</span></div>
+      <div class="bar2"><span>Buriyani</span><div class="t"><i class="bry" style="width:3%"></i></div><span data-i18n="benchmarks.speedBry">lunch pace</span></div>
+      <p class="cap" data-i18n="benchmarks.speedCaption">C++ wins. We are not even close. Respect.</p>
+    </div>
+    <div>
+      <h3 data-i18n="benchmarks.aroma">Aroma</h3>
+      <div class="bar2"><span>C++</span><div class="t"><i style="width:1%"></i></div><span data-i18n="benchmarks.aromaCpp">none</span></div>
+      <div class="bar2"><span>Buriyani</span><div class="t"><i class="bry" style="width:100%"></i></div><span data-i18n="benchmarks.aromaBry">strong</span></div>
+      <p class="cap" data-i18n="benchmarks.aromaCaption">Measured from the next desk.</p>
+    </div>
+    <div>
+      <h3 data-i18n="benchmarks.lines">Lines for hello world</h3>
+      <div class="bar2"><span>C++</span><div class="t"><i style="width:30%"></i></div><span data-i18n="benchmarks.linesCpp">5 lines</span></div>
+      <div class="bar2"><span>Buriyani</span><div class="t"><i class="bry" style="width:18%"></i></div><span data-i18n="benchmarks.linesBry">3 lines</span></div>
+      <p class="cap" data-i18n="benchmarks.linesCaption">Shorter is not better. It is just shorter.</p>
+    </div>
+    <div>
+      <h3 data-i18n="benchmarks.paper">Runs on paper</h3>
+      <div class="bar2"><span>C++</span><div class="t"><i style="width:1%"></i></div><span data-i18n="benchmarks.paperCpp">no</span></div>
+      <div class="bar2"><span>Buriyani</span><div class="t"><i class="bry" style="width:1%"></i></div><span data-i18n="benchmarks.paperBry">no</span></div>
+      <p class="cap" data-i18n="benchmarks.paperCaption">A tie. Code needs a computer. Every language agrees.</p>
+    </div>
+  </div>
   <small data-i18n="benchmarks.note">These are jokes, not measurements. For real speed, use C++. For lunch, use buriyani.</small>
 </div>
 </section>
@@ -454,7 +491,28 @@ int main() {
     </details>
   </div>
   <h3 style="font-size:26px;margin-top:40px" data-i18n="roadmap.title">Roadmap</h3>
-  <div class="road" id="road"></div>
+  <div class="road" id="road">
+    <div>
+      <em data-i18n="roadmap.now">Now</em>
+      <b>v0.1 Chicken Dum</b>
+      <span data-i18n="roadmap.chicken">Variables, recipes, plates, menus, errors.</span>
+    </div>
+    <div>
+      <em data-i18n="roadmap.next">Next</em>
+      <b>v0.2 Mutton</b>
+      <span data-i18n="roadmap.mutton">Modules. Takes longer to cook, as expected.</span>
+    </div>
+    <div>
+      <em data-i18n="roadmap.later">Later</em>
+      <b>v0.3 Lamprais</b>
+      <span data-i18n="roadmap.lamprais">Async, wrapped in a banana leaf.</span>
+    </div>
+    <div>
+      <em data-i18n="roadmap.someday">Someday</em>
+      <b>v1.0 Kottu</b>
+      <span data-i18n="roadmap.kottu">Concurrency. You will hear it before you see it.</span>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -462,6 +520,10 @@ int main() {
 .inst .cmd{display:flex;align-items:center;gap:10px;background:var(--clay);color:#fbeedd;border-radius:14px;padding:8px 8px 8px 18px;margin:14px auto 0;max-width:820px}
 .inst .cmd pre{margin:0;flex:1;font-size:14.5px;padding:8px 0}
 .inst .cmd button{border:1px solid #ffffff40;font-size:14px;flex:none}
+@media(max-width:480px){
+  .inst .cmd{flex-direction:column;align-items:stretch;padding:12px;gap:6px}
+  .inst .cmd pre{flex:auto;white-space:pre-wrap}
+}
 .inst small{display:block;color:var(--mut);margin-top:14px;font-size:14px;text-align:center}
 .inst small a{color:var(--chili);font-weight:600;text-underline-offset:3px}
 </style>
@@ -601,7 +663,7 @@ buriyani_finish`,
 buriyani_finish`
 };
 const INPUT = {Ahanna: "Bdy\n24\nkottu\nbuth\nplain tea"};
-const TIPS = ["Read the line number first. The chef always says where it burnt.","Every { needs a }. Like every buriyani needs a raita.","Declare with bath before you use it. You can't eat rice you didn't cook.","Even C++ programmers get errors. They just get longer ones."];
+const tipKeys = Object.keys(T.en.tips);
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KEYS = new Set(["buriyani_start","buriyani_finish","bath","nam","nathnam","badagini_nam","hama","bada_piruna","thawa_ekak","recipe","serve","ow","naha","his_pingana"]);
 const BUILT = new Set(["kanna","ahanna","dhiga","ekathu","wargaya","wachana","ganan","yathuru","bill","wattalappan"]);
@@ -628,62 +690,82 @@ function load(name, save = true) {
   for (const b of $("chips").children) b.setAttribute("aria-pressed", b.dataset.ex === name);
   if (save) try { localStorage.setItem("bry-ex", name); localStorage.removeItem("bry-draft"); localStorage.setItem("bry-input", stdin.value); } catch (e) {}
 }
-$("chips").innerHTML = Object.keys(EX).map(k => `<button type="button" class="chip" data-ex="${k}" aria-pressed="false">${k}</button>`).join("");
+for (const name of Object.keys(EX)) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip";
+  chip.dataset.ex = name;
+  setMessage(chip, "examples." + name);
+  $("chips").append(chip);
+}
 $("chips").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) load(b.dataset.ex); });
-src.addEventListener("input", () => { paint(); try { localStorage.setItem("bry-draft", src.value); } catch (e) {} });
+function updateDraft() {
+  paint();
+  try { localStorage.setItem("bry-draft", src.value); } catch (e) {}
+}
+src.addEventListener("input", updateDraft);
 stdin.addEventListener("input", () => { try { localStorage.setItem("bry-input", stdin.value); } catch (e) {} });
 stdin.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
 src.addEventListener("scroll", sync);
 src.addEventListener("keydown", e => {
-  if (e.key === "Tab") { e.preventDefault(); src.setRangeText("  ", src.selectionStart, src.selectionEnd, "end"); paint(); }
+  if (e.key === "Tab") { e.preventDefault(); src.setRangeText("  ", src.selectionStart, src.selectionEnd, "end"); updateDraft(); }
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
 });
 $("reset").addEventListener("click", () => load(current));
+const copyTimers = new WeakMap();
 async function copyText(text, btn) {
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = window.t?.("playground.copied") ?? "Copied";
+    setMessage(btn, "playground.copied");
   } catch {
-    btn.textContent = window.t?.("playground.copyManually") ?? "Select and copy";
+    setMessage(btn, "playground.copyManually");
   }
-  setTimeout(() => {
-    btn.textContent = window.t?.(btn.dataset.i18n) ?? "Copy";
-  }, 1600);
+  clearTimeout(copyTimers.get(btn));
+  copyTimers.set(btn, setTimeout(() => setMessage(btn, "playground.copy"), 1600));
 }
 $("copy").addEventListener("click", e => copyText(src.value, e.currentTarget));
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.previousElementSibling.textContent, b)));
+
+function messageSpan(key, value) {
+  const span = document.createElement("span");
+  setMessage(span, key, value);
+  return span;
+}
+
+function errorSpan(kind, ...details) {
+  const error = document.createElement("span");
+  error.className = "err";
+  const name = document.createElement("b");
+  name.textContent = kind;
+  error.append(name, ...details);
+  return error;
+}
 
 function run() {
   if (!window.buriyaniRun) return;
   const t0 = performance.now();
   const r = window.buriyaniRun(src.value, stdin.value);
   const ms = (performance.now() - t0).toFixed(1);
-  let html = r.output ? esc(r.output) : "";
+  // Only the surrounding UI is translatable. Keep program text and diagnostics literal.
+  out.textContent = r.output || "";
+  setMessage(stat, r.error ? "playground.burnt" : "playground.served", ms);
   if (r.error) {
-    if (html && !html.endsWith("\n")) html += "\n";
+    if (r.output && !r.output.endsWith("\n")) out.append("\n");
     const m = r.error.match(/^(\w+)(.*)$/s);
-    html += `<span class="err"><b>${esc(m ? m[1] : "Error")}</b>${esc(m ? m[2] : r.error)}</span>`;
+    const error = errorSpan(m ? m[1] : "Error", m ? m[2] : r.error);
+    const tip = document.createElement("span");
+    tip.className = "dim";
+    const tipKey = tipKeys[Math.floor(Math.random() * tipKeys.length)];
+    tip.append(messageSpan("playground.chef"), " ", messageSpan("tips." + tipKey));
+    out.append(error, "\n\n", tip);
+  } else if (!r.output) {
+    const empty = messageSpan("playground.noOutput");
+    empty.className = "dim";
+    out.append(empty);
   }
-  out.innerHTML = html || `<span class="dim">(no output)</span>`;
-  stat.textContent = r.error ? `Burnt in ${ms} ms` : `Served hot in ${ms} ms`;
-  if (r.error) out.insertAdjacentHTML("beforeend", `\n\n<span class="dim">Chef's tip: ${esc(TIPS[Math.floor(Math.random() * TIPS.length)])}</span>`);
 }
 runBtn.addEventListener("click", run);
 
-const BENCH = [
-  ["Raw speed", [["C++",100,"fast"],["Buriyani",3,"lunch pace"]], "C++ wins. We are not even close. Respect."],
-  ["Aroma", [["C++",0,"none"],["Buriyani",100,"strong"]], "Measured from the next desk."],
-  ["Lines for hello world", [["C++",30,"5 lines"],["Buriyani",18,"3 lines"]], "Shorter is not better. It is just shorter."],
-  ["Runs on paper", [["C++",0,"no"],["Buriyani",0,"no"]], "A tie. Code needs a computer. Every language agrees."]
-];
-$("rows").innerHTML = BENCH.map(([t, bars, cap]) => `<div><h3>${t}</h3>${bars.map(([n, v, l]) => `<div class="bar2"><span>${n}</span><div class="t"><i class="${n === "Buriyani" ? "bry" : ""}" style="width:${Math.max(v, 1)}%"></i></div><span>${l}</span></div>`).join("")}<p class="cap">${cap}</p></div>`).join("");
-const ROAD = [
-  ["v0.1 Chicken Dum","Now","Variables, recipes, plates, menus, errors."],
-  ["v0.2 Mutton","Next","Modules. Takes longer to cook, as expected."],
-  ["v0.3 Lamprais","Later","Async, wrapped in a banana leaf."],
-  ["v1.0 Kottu","Someday","Concurrency. You will hear it before you see it."]
-];
-$("road").innerHTML = ROAD.map(([a, w, b]) => `<div><em>${w}</em><b>${a}</b><span>${b}</span></div>`).join("");
 $("cmpB").innerHTML = hi(`buriyani_start
   bath plates = [3, 5, 2]
   bath total = 0
@@ -693,33 +775,40 @@ buriyani_finish`);
 
 let saved = null, savedEx = null, savedIn = null;
 try { saved = localStorage.getItem("bry-draft"); savedEx = localStorage.getItem("bry-ex"); savedIn = localStorage.getItem("bry-input"); } catch (e) {}
-load(EX[savedEx] ? savedEx : "Hello", false);
-if (saved) { src.value = saved; paint(); }
+load(Object.hasOwn(EX, savedEx) ? savedEx : "Hello", false);
+if (saved !== null) { src.value = saved; paint(); }
 if (savedIn !== null) stdin.value = savedIn;
 
-const MSG = ["Soaking the basmati…","Marinating the AST…","Frying the onions…","Sealing the dum…","Pot eka heat wenawa…"];
+const loadingKeys = Object.keys(T.en.loading);
+function loadError(detail) {
+  setMessage(stat, "playground.loadFailed");
+  out.replaceChildren(errorSpan("LoadError", ": ", detail));
+}
+
 async function boot() {
   try {
-    if (typeof Go === "undefined") throw new Error("wasm_exec.js did not load");
+    if (typeof Go === "undefined") return loadError(messageSpan("playground.missingScript"));
     const res = await fetch("buriyani.wasm");
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (!res.ok) return loadError(messageSpan("playground.downloadFailed", res.status));
     const total = +res.headers.get("Content-Length") || 0;
     const reader = res.body.getReader(); const chunks = []; let got = 0;
     for (;;) {
       const {done, value} = await reader.read(); if (done) break;
       chunks.push(value); got += value.length;
-      stat.textContent = `${MSG[Math.floor(got / 400000) % MSG.length]} ${(got / 1048576).toFixed(1)}${total ? " / " + (total / 1048576).toFixed(1) : ""} MB`;
+      const key = loadingKeys[Math.floor(got / 400000) % loadingKeys.length];
+      const size = (got / 1048576).toFixed(1) + (total ? " / " + (total / 1048576).toFixed(1) : "");
+      setMessage(stat, "loading." + key, size);
     }
     const bytes = new Uint8Array(got); let off = 0; for (const c of chunks) { bytes.set(c, off); off += c.length; }
     const go = new Go();
     const {instance} = await WebAssembly.instantiate(bytes, go.importObject);
     go.run(instance);
     for (let i = 0; i < 50 && !window.buriyaniRun; i++) await new Promise(r => setTimeout(r, 20));
-    if (!window.buriyaniRun) throw new Error("interpreter did not start");
-    runBtn.disabled = false; stat.textContent = "Ready. Bath lesthi.";
+    if (!window.buriyaniRun) return loadError(messageSpan("playground.startFailed"));
+    runBtn.disabled = false;
+    setMessage(stat, "playground.ready");
   } catch (e) {
-    stat.textContent = "Could not load";
-    out.innerHTML = `<span class="err"><b>LoadError</b>: ${esc(String(e.message || e))}</span>`;
+    loadError(String(e.message || e));
   }
 }
 boot();
