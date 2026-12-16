@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buriyani Language: a high-level language, slow cooked in Go</title>
+<title data-i18n="title">Buriyani Language: a high-level language, slow cooked in Go</title>
 <meta name="description" content="Buriyani is a parody programming language with a real interpreter, slow cooked in Go. Write and run it in your browser, then install the CLI.">
 <meta name="author" content="Chamod Shehanka">
 <meta name="keywords" content="Buriyani, programming language, parody language, esolang, Go, WebAssembly, playground, interpreter, Sri Lanka, Singlish">
@@ -89,14 +89,22 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 .pill{display:inline-block;margin-bottom:14px;padding:4px 14px;border-radius:999px;border:2px solid currentColor;font:600 14px Hind,sans-serif}
 </style>
 <header class="top">
-<nav aria-label="Main">
+<nav aria-label="Main" data-i18n-aria-label="nav.main">
   <a class="brand" href="#play"><svg aria-hidden="true"><use href="#logo"/></svg>buriyani<small>.bry</small></a>
-  <div class="links"><a href="#play">Playground</a><a href="#menu">Syntax</a><a href="#proof">High-level?</a><a href="#layers">How it runs</a><a href="#faq">FAQ</a><a href="#install">Install</a><a href="#contribute">Contribute</a></div>
+  <div class="links">
+    <a href="#play" data-i18n="nav.playground">Playground</a>
+    <a href="#menu" data-i18n="nav.syntax">Syntax</a>
+    <a href="#proof" data-i18n="nav.comparison">High-level?</a>
+    <a href="#layers" data-i18n="nav.layers">How it runs</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <a href="#install" data-i18n="nav.install">Install</a>
+    <a href="#contribute" data-i18n="nav.contribute">Contribute</a>
+  </div>
 </nav>
 <div class="hero"><div class="wrap">
-  <span class="pill">Parody language, real interpreter</span>
-  <h1>A high-level language, slow cooked in Go.</h1>
-  <p>Buriyani has variables, recipes (functions), plates (lists), menus (maps) and a garbage collector. Write it below and press Kanna to run it right in your browser.</p>
+  <span class="pill" data-i18n="hero.badge">Parody language, real interpreter</span>
+  <h1 data-i18n="hero.title">A high-level language, slow cooked in Go.</h1>
+  <p data-i18n="hero.intro">Buriyani has variables, recipes (functions), plates (lists), menus (maps) and a garbage collector. Write it below and press Kanna to run it right in your browser.</p>
 </div></div>
 </header>
 
@@ -131,30 +139,30 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 .note{color:var(--saf-ink);opacity:.8;font-size:14px;margin:14px auto 0;max-width:1240px;text-align:center}
 @media(max-width:600px){.ed{min-height:340px}.bar .ghost{display:none}}
 </style>
-<section class="play" id="play" aria-label="Playground">
+<section class="play" id="play" aria-label="Playground" data-i18n-aria-label="nav.playground">
 <div class="pg">
   <div class="bar">
-    <div class="chips" id="chips" role="group" aria-label="Examples"></div>
-    <button class="ghost" id="copy" type="button">Copy</button>
-    <button class="ghost" id="reset" type="button">Reset</button>
-    <button class="run" id="run" type="button" disabled>Kanna ▶</button>
+    <div class="chips" id="chips" role="group" aria-label="Examples" data-i18n-aria-label="playground.examples"></div>
+    <button class="ghost" id="copy" type="button" data-i18n="playground.copy">Copy</button>
+    <button class="ghost" id="reset" type="button" data-i18n="playground.reset">Reset</button>
+    <button class="run" id="run" type="button" disabled data-i18n="playground.run">Kanna ▶</button>
   </div>
   <div class="panes">
     <div class="ed">
       <div class="gut" id="gut" aria-hidden="true">1</div>
-      <div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Buriyani code editor"></textarea></div>
+      <div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Buriyani code editor" data-i18n-aria-label="playground.editor"></textarea></div>
     </div>
     <div class="out">
       <div class="inp">
-        <label class="oh" for="stdin"><span>Input for ahanna()</span><span>one answer per line</span></label>
-        <textarea id="stdin" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Answers go here, one per line"></textarea>
+        <label class="oh" for="stdin"><span data-i18n="playground.input">Input for ahanna()</span><span data-i18n="playground.inputHint">one answer per line</span></label>
+        <textarea id="stdin" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Answers go here, one per line" data-i18n-placeholder="playground.inputPlaceholder"></textarea>
       </div>
-      <div class="oh"><span>Output</span><span id="stat">Pot eka heat wenawa…</span></div>
-      <pre id="out" aria-live="polite"><span class="dim">Press Kanna ▶ (or Ctrl + Enter) to run.</span></pre>
+      <div class="oh"><span data-i18n="playground.output">Output</span><span id="stat"><span data-i18n="playground.warming">Pot eka heat wenawa…</span></span></div>
+      <pre id="out" aria-live="polite"><span class="dim" data-i18n="playground.runHint">Press Kanna ▶ (or Ctrl + Enter) to run.</span></pre>
     </div>
   </div>
 </div>
-<p class="note">Runs entirely in your browser: the Go interpreter is compiled to WebAssembly. Prices in the examples are made up.</p>
+<p class="note" data-i18n="playground.note">Runs entirely in your browser: the Go interpreter is compiled to WebAssembly. Prices in the examples are made up.</p>
 </section>
 
 <style>
@@ -170,13 +178,13 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 </style>
 <section class="band menu" id="menu">
 <div class="wrap">
-  <h2>The menu</h2>
-  <p class="lead">Every keyword, with what it means and what you would write in other languages.</p>
+  <h2 data-i18n="syntax.title">The menu</h2>
+  <p class="lead" data-i18n="syntax.intro">Every keyword, with what it means and what you would write in other languages.</p>
   <table class="stack">
-    <thead><tr><th>Buriyani</th><th>Meaning</th><th>Other languages</th></tr></thead>
+    <thead><tr><th>Buriyani</th><th data-i18n="syntax.meaning">Meaning</th><th data-i18n="syntax.otherLanguages">Other languages</th></tr></thead>
     <tbody id="kw"></tbody>
   </table>
-  <h3 style="font-size:24px;margin-top:36px">Built-in recipes</h3>
+  <h3 style="font-size:24px;margin-top:36px" data-i18n="builtins.title">Built-in recipes</h3>
   <div class="bi" id="bi"></div>
 </div>
 </section>
@@ -190,8 +198,8 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 </style>
 <section class="band errs" id="errors">
 <div class="wrap">
-  <h2>Errors that tell you what got burnt</h2>
-  <p class="lead">Every error names the line and explains the problem in Singlish.</p>
+  <h2 data-i18n="errors.title">Errors that tell you what got burnt</h2>
+  <p class="lead" data-i18n="errors.intro">Every error names the line and explains the problem in Singlish.</p>
   <div class="el" id="el"></div>
 </div>
 </section>
@@ -210,11 +218,11 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 </style>
 <section class="band proof" id="proof">
 <div class="wrap">
-  <h2>Is Buriyani high-level? Yes, by design.</h2>
-  <p class="lead">A high-level language hides the machine from you. Same program, two kitchens: add up some plates and print the total.</p>
+  <h2 data-i18n="comparison.title">Is Buriyani high-level? Yes, by design.</h2>
+  <p class="lead" data-i18n="comparison.intro">A high-level language hides the machine from you. Same program, two kitchens: add up some plates and print the total.</p>
   <div class="grid">
-    <div class="cmp"><h3>Buriyani <small>6 lines</small></h3><pre id="cmpB"></pre></div>
-    <div class="cmp"><h3>C++ <small>12 lines</small></h3><pre><code>#include &lt;iostream&gt;
+    <div class="cmp"><h3>Buriyani <small data-i18n="comparison.buriyaniLines">6 lines</small></h3><pre id="cmpB"></pre></div>
+    <div class="cmp"><h3>C++ <small data-i18n="comparison.cppLines">12 lines</small></h3><pre><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 
 int main() {
@@ -228,14 +236,14 @@ int main() {
 }</code></pre></div>
   </div>
   <ul class="ticks">
-    <li><b>No memory management</b>No pointers, malloc or free. Go's garbage collector cleans the plates.</li>
-    <li><b>Dynamic types</b><code>bath x = 5</code> then <code>x = "kukul"</code> is fine.</li>
-    <li><b>Built-in data structures</b>Lists, maps and strings out of the box.</li>
-    <li><b>First-class recipes</b>Functions are values, with closures and recursion.</li>
-    <li><b>No compile step</b>A tree-walking interpreter runs your code directly.</li>
-    <li><b>Runs anywhere</b>Terminal CLI or the browser, from one Go codebase.</li>
+    <li><b data-i18n="comparison.memory">No memory management</b><span data-i18n="comparison.memoryInfo">No pointers, malloc or free. Go's garbage collector cleans the plates.</span></li>
+    <li><b data-i18n="comparison.types">Dynamic types</b><span data-i18n="comparison.typesInfo"><code data-i18n-slot="declaration">bath x = 5</code> then <code data-i18n-slot="assignment">x = "kukul"</code> is fine.</span></li>
+    <li><b data-i18n="comparison.structures">Built-in data structures</b><span data-i18n="comparison.structuresInfo">Lists, maps and strings out of the box.</span></li>
+    <li><b data-i18n="comparison.recipes">First-class recipes</b><span data-i18n="comparison.recipesInfo">Functions are values, with closures and recursion.</span></li>
+    <li><b data-i18n="comparison.compile">No compile step</b><span data-i18n="comparison.compileInfo">A tree-walking interpreter runs your code directly.</span></li>
+    <li><b data-i18n="comparison.platforms">Runs anywhere</b><span data-i18n="comparison.platformsInfo">Terminal CLI or the browser, from one Go codebase.</span></li>
   </ul>
-  <p class="lead" style="margin-top:24px">C++ is longer here because it gives you control: exact types, memory and speed. That is why game engines and trading systems use it. High-level and low-level are different tools, not different levels of skill.</p>
+  <p class="lead" style="margin-top:24px" data-i18n="comparison.summary">C++ is longer here because it gives you control: exact types, memory and speed. That is why game engines and trading systems use it. High-level and low-level are different tools, not different levels of skill.</p>
 </div>
 </section>
 
@@ -251,16 +259,16 @@ int main() {
 </style>
 <section class="band layers" id="layers">
 <div class="wrap">
-  <h2>How Buriyani runs: layer by layer, like a good dum</h2>
-  <p class="lead">From the top layer you write, down to the bottom layer the CPU understands.</p>
+  <h2 data-i18n="layers.title">How Buriyani runs: layer by layer, like a good dum</h2>
+  <p class="lead" data-i18n="layers.intro">From the top layer you write, down to the bottom layer the CPU understands.</p>
   <div class="pot">
-    <div class="ly"><b>Your .bry code</b><span>bath, nam, kanna, recipe…</span><i>highest</i></div>
-    <div class="ly"><b>Buriyani interpreter</b><span>Lexer, parser and tree-walking evaluator, written in Go</span><i>Go</i></div>
-    <div class="ly"><b>WebAssembly</b><span>Compiled with GOOS=js GOARCH=wasm</span><i>bytecode</i></div>
-    <div class="ly"><b>Browser engine</b><span>For example V8 in Chrome, written in C++</span><i>C++</i></div>
-    <div class="ly"><b>Machine code</b><span>Instructions your CPU actually runs</span><i>lowest</i></div>
+    <div class="ly"><b data-i18n="layers.source">Your .bry code</b><span>bath, nam, kanna, recipe…</span><i data-i18n="layers.highest">highest</i></div>
+    <div class="ly"><b data-i18n="layers.interpreter">Buriyani interpreter</b><span data-i18n="layers.interpreterInfo">Lexer, parser and tree-walking evaluator, written in Go</span><i>Go</i></div>
+    <div class="ly"><b>WebAssembly</b><span data-i18n="layers.wasmInfo">Compiled with <span data-i18n-slot="flags">GOOS=js GOARCH=wasm</span></span><i data-i18n="layers.bytecode">bytecode</i></div>
+    <div class="ly"><b data-i18n="layers.browser">Browser engine</b><span data-i18n="layers.browserInfo">For example V8 in Chrome, written in C++</span><i>C++</i></div>
+    <div class="ly"><b data-i18n="layers.machine">Machine code</b><span data-i18n="layers.machineInfo">Instructions your CPU actually runs</span><i data-i18n="layers.lowest">lowest</i></div>
   </div>
-  <blockquote>Every high-level language sits on low-level layers. That's not basic. That's the foundation.</blockquote>
+  <blockquote data-i18n="layers.quote">Every high-level language sits on low-level layers. That's not basic. That's the foundation.</blockquote>
 </div>
 </section>
 
@@ -276,10 +284,10 @@ int main() {
 </style>
 <section class="band bench" id="bench">
 <div class="wrap">
-  <h2>Benchmarks (very scientific)</h2>
-  <p class="lead">We measured what matters.</p>
+  <h2 data-i18n="benchmarks.title">Benchmarks (very scientific)</h2>
+  <p class="lead" data-i18n="benchmarks.intro">We measured what matters.</p>
   <div class="rows" id="rows"></div>
-  <small>These are jokes, not measurements. For real speed, use C++. For lunch, use buriyani.</small>
+  <small data-i18n="benchmarks.note">These are jokes, not measurements. For real speed, use C++. For lunch, use buriyani.</small>
 </div>
 </section>
 
@@ -296,9 +304,9 @@ int main() {
 </style>
 <section class="band faq" id="faq">
 <div class="wrap">
-  <h2>Frequently asked at the counter</h2>
+  <h2 data-i18n="faq.title">Frequently asked at the counter</h2>
   <div class="qs" id="qs"></div>
-  <h3 style="font-size:26px;margin-top:40px">Roadmap</h3>
+  <h3 style="font-size:26px;margin-top:40px" data-i18n="roadmap.title">Roadmap</h3>
   <div class="road" id="road"></div>
 </div>
 </section>
@@ -312,11 +320,11 @@ int main() {
 </style>
 <section class="band inst" id="install">
 <div class="wrap">
-  <h2>Cook it in your terminal</h2>
-  <p class="lead">The same interpreter ships as a CLI. Save your code as a .bry file and run it.</p>
-  <div class="cmd"><pre><code>go install github.com/chamodshehanka/buriyani/cmd/buriyani@latest</code></pre><button type="button" data-copy>Copy</button></div>
-  <div class="cmd"><pre><code>buriyani run hello.bry</code></pre><button type="button" data-copy>Copy</button></div>
-  <small>Needs Go 1.22 or newer. Source code, issues and pull requests: <a href="https://github.com/chamodshehanka/buriyani">github.com/chamodshehanka/buriyani</a></small>
+  <h2 data-i18n="install.title">Cook it in your terminal</h2>
+  <p class="lead" data-i18n="install.intro">The same interpreter ships as a CLI. Save your code as a .bry file and run it.</p>
+  <div class="cmd"><pre><code>go install github.com/chamodshehanka/buriyani/cmd/buriyani@latest</code></pre><button type="button" data-copy data-i18n="playground.copy">Copy</button></div>
+  <div class="cmd"><pre><code>buriyani run hello.bry</code></pre><button type="button" data-copy data-i18n="playground.copy">Copy</button></div>
+  <small data-i18n="install.requirements">Needs Go 1.22 or newer. Source code, issues and pull requests: <a data-i18n-slot="repository" href="https://github.com/chamodshehanka/buriyani">github.com/chamodshehanka/buriyani</a></small>
 </div>
 </section>
 
@@ -331,12 +339,24 @@ int main() {
 </style>
 <section class="band contrib" id="contribute">
 <div class="wrap">
-  <h2>Come cook with us</h2>
-  <p class="lead">Buriyani is open source and the kitchen is open. New keywords, built-in recipes, better errors, editor support: feature ideas are welcome, and so are pull requests.</p>
+  <h2 data-i18n="contribute.title">Come cook with us</h2>
+  <p class="lead" data-i18n="contribute.intro">Buriyani is open source and the kitchen is open. New keywords, built-in recipes, better errors, editor support: feature ideas are welcome, and so are pull requests.</p>
   <div class="cards">
-    <a href="https://github.com/chamodshehanka/buriyani/issues/new?labels=enhancement&amp;title=Feature%3A+"><b>Suggest a feature</b><span>Got an idea for a keyword or a recipe? Open an issue and tell us what you would like on the menu.</span><em>Open an issue →</em></a>
-    <a href="https://github.com/chamodshehanka/buriyani/blob/main/CONTRIBUTING.md"><b>Contribute code</b><span>Fork the repo, run <code>make test</code>, and send a pull request. First-timers are welcome.</span><em>Read the guide →</em></a>
-    <a href="https://github.com/chamodshehanka/buriyani/issues/new?labels=bug&amp;title=Bug%3A+"><b>Report a burnt pot</b><span>Found a bug or a confusing error? Share the code that broke it.</span><em>Report a bug →</em></a>
+    <a href="https://github.com/chamodshehanka/buriyani/issues/new?labels=enhancement&amp;title=Feature%3A+">
+      <b data-i18n="contribute.feature">Suggest a feature</b>
+      <span data-i18n="contribute.featureInfo">Got an idea for a keyword or a recipe? Open an issue and tell us what you would like on the menu.</span>
+      <em data-i18n="contribute.openIssue">Open an issue →</em>
+    </a>
+    <a href="https://github.com/chamodshehanka/buriyani/blob/main/CONTRIBUTING.md">
+      <b data-i18n="contribute.code">Contribute code</b>
+      <span data-i18n="contribute.codeInfo">Fork the repo, run <code data-i18n-slot="command">make test</code>, and send a pull request. First-timers are welcome.</span>
+      <em data-i18n="contribute.guide">Read the guide →</em>
+    </a>
+    <a href="https://github.com/chamodshehanka/buriyani/issues/new?labels=bug&amp;title=Bug%3A+">
+      <b data-i18n="contribute.bug">Report a burnt pot</b>
+      <span data-i18n="contribute.bugInfo">Found a bug or a confusing error? Share the code that broke it.</span>
+      <em data-i18n="contribute.report">Report a bug →</em>
+    </a>
   </div>
 </div>
 </section>
@@ -353,10 +373,15 @@ footer p{margin:0;max-width:62ch}footer p b{font-family:"Baloo 2",sans-serif;fon
 <footer>
 <div class="wrap">
   <svg aria-hidden="true"><use href="#logo"/></svg>
-  <p><b>Buriyani is written in Go, compiled to WebAssembly, and run by a browser engine written in C++.</b><br>A parody language by <a href="https://chamodshehanka.com" rel="author me">Chamod Shehanka</a>. Not affiliated with any restaurant. No chickens were harmed during compilation. Draft v0.1 "Chicken Dum".<span class="ft"><a href="https://chamodshehanka.com" rel="me">chamodshehanka.com</a><a href="https://github.com/chamodshehanka/buriyani">GitHub</a></span></p>
+  <p>
+    <b data-i18n="footer.summary">Buriyani is written in Go, compiled to WebAssembly, and run by a browser engine written in C++.</b><br>
+    <span data-i18n="footer.credit">A parody language by <a data-i18n-slot="author" href="https://chamodshehanka.com" rel="author me">Chamod Shehanka</a>. Not affiliated with any restaurant. No chickens were harmed during compilation. Draft v0.1 "Chicken Dum".</span>
+    <span class="ft"><a href="https://chamodshehanka.com" rel="me">chamodshehanka.com</a><a href="https://github.com/chamodshehanka/buriyani">GitHub</a></span>
+  </p>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="wasm_exec.js"></script>
 <script>
 {
